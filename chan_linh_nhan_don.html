@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://sdk.minepi.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://socialchain.app https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com;" />
   <title>Chân Linh Nhân Độn — Tính Tự Động (Trang 2–5)</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
@@ -73,7 +74,10 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-pi:active { transform: scale(0.98); }
+    .btn-pi:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
     .grid-main {
       display: grid;
       grid-template-columns: 360px 1fr;
@@ -267,15 +271,6 @@
       color: var(--gold);
       border: 1px solid rgba(245, 158, 11, 0.4);
     }
-    .note-fix {
-      font-size: 0.8rem;
-      color: #cbd5e1;
-      background: rgba(56, 189, 248, 0.08);
-      border-left: 3px solid var(--accent);
-      padding: 8px 10px;
-      border-radius: 4px;
-      margin-top: 10px;
-    }
     .data-slot {
       background: #090e1a;
       border: 1px dashed #475569;
@@ -308,7 +303,7 @@
     </div>
     <div class="pi-auth-box">
       <button type="button" class="btn-pi" id="btnPiLogin" onclick="signInWithPi()">🔑 Đăng nhập Pi (Verify)</button>
-      <span class="pi-status" id="piUserStatus">Sẵn sàng kết nối Pi SDK</span>
+      <span class="pi-status" id="piUserStatus">Đang kiểm tra môi trường Pi...</span>
     </div>
   </div>
 
@@ -413,70 +408,89 @@
 
 <script>
 // =======================================================================
-// PI NETWORK AUTHENTICATION (GỌI TRỰC TIẾP KHI BẤM NÚT, HIỂN THỊ RÕ TRẠNG THÁI)
+// PI NETWORK AUTHENTICATION (STEP 1 + STEP 2 CHUẨN APP STUDIO)
 // =======================================================================
 const APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
-let piInitialized = false;
+let piSessionState = { sessionToken: null, user: null };
+let piAuthInFlight = false;
+let piSdkInitialized = false;
 
 function onIncompletePaymentFound(payment) {
   console.log("Incomplete payment:", payment);
 }
 
 async function signInWithPi() {
+  if (piAuthInFlight || piSessionState.sessionToken) return;
+
   const statusEl = document.getElementById("piUserStatus");
   const btnEl = document.getElementById("btnPiLogin");
 
-  try {
-    if (!window.Pi) {
-      statusEl.textContent = "❌ Chưa nạp được pi-sdk.js (Kiểm tra mạng hoặc mở trong Pi Browser)";
-      return;
-    }
+  if (!window.Pi || typeof window.Pi.init !== "function") {
+    statusEl.textContent = "Web Mode (Mở bằng Pi Browser / Sandbox để xác thực)";
+    return;
+  }
 
-    btnEl.disabled = true;
+  piAuthInFlight = true;
+  btnEl.disabled = true;
+
+  try {
+    statusEl.style.color = "#38bdf8";
     statusEl.textContent = "1/3: Đang khởi tạo Pi.init...";
 
-    if (!piInitialized) {
+    if (!piSdkInitialized) {
       await window.Pi.init({ version: "2.0" });
-      piInitialized = true;
+      piSdkInitialized = true;
     }
 
-    statusEl.textContent = "2/3: Đang mở hộp thoại Pi.authenticate...";
+    statusEl.textContent = "2/3: Đang chờ xác nhận Pi.authenticate...";
     const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
+    const accessToken = auth && auth.accessToken;
 
-    if (!auth || !auth.accessToken) {
-      throw new Error("Không nhận được accessToken từ Pi.");
+    if (!accessToken) {
+      throw new Error("Không nhận được accessToken từ Pi SDK.");
     }
 
-    statusEl.textContent = "3/3: Đang gửi accessToken lên App Studio...";
+    statusEl.textContent = "3/3: Đang trao đổi token với App Studio...";
     const response = await fetch(APP_STUDIO_LOGIN_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ accessToken: auth.accessToken })
+      body: JSON.stringify({ accessToken })
     });
 
     const respText = await response.text();
     if (!response.ok) {
-      throw new Error("HTTP " + response.status + ": " + respText);
+      throw new Error("App Studio HTTP " + response.status + ": " + respText);
     }
 
     const result = JSON.parse(respText);
     if (result && result.sessionToken && result.user) {
-      window.PI_AUTH_SESSION = {
+      piSessionState = {
         sessionToken: result.sessionToken,
         user: { uid: result.user.uid, username: result.user.username }
       };
+      window.PI_AUTH_SESSION = piSessionState;
       statusEl.style.color = "#10b981";
-      statusEl.textContent = "✅ Đã xác thực: @" + result.user.username + " (Quay lại App Studio bấm Check!)";
+      statusEl.textContent = "✅ Đã xác thực: @" + result.user.username;
       btnEl.textContent = "✅ Đã đăng nhập Pi";
     } else {
       throw new Error("Phản hồi thiếu sessionToken: " + respText);
     }
   } catch (err) {
     statusEl.style.color = "#ef4444";
-    statusEl.textContent = "❌ Lỗi: " + (err && err.message ? err.message : JSON.stringify(err));
+    statusEl.textContent = "❌ " + (err && err.message ? err.message : String(err));
     btnEl.disabled = false;
+  } finally {
+    piAuthInFlight = false;
   }
 }
+
+window.addEventListener("load", function () {
+  if (window.Pi && typeof window.Pi.init === "function") {
+    signInWithPi();
+  } else {
+    document.getElementById("piUserStatus").textContent = "Web Mode (Ngoài Pi Browser)";
+  }
+});
 </script>
 
 <script>
