@@ -8,104 +8,193 @@
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #0b1220;
-      --border: #334155;
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 45%),
+                 radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.08) 0%, transparent 45%);
+      --card: #131c31;
+      --card-2: #080d1a;
+      --border: #26334d;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
       --cat: #10b981;
-      --hung: #ef4444;
+      --hung: #f43f5e;
       --accent: #38bdf8;
+      --radius: 14px;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      padding: 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      font-size: 15px;
     }
-    .container { max-width: 1100px; margin: 0 auto; }
-    .topbar {
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* ===== TOP NAVIGATION BAR ===== */
+    .top-nav {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(19, 28, 49, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: max(8px, env(safe-area-inset-top));
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-item {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .nav-item:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-item.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.4);
+      font-weight: 700;
+    }
+    .nav-item.highlight-link {
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.25);
+    }
+    .nav-item.coming-soon {
+      opacity: 0.65;
+    }
+    .nav-badge-soon {
+      font-size: 0.65rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+      text-transform: uppercase;
+    }
+
+    /* Language Switcher */
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card-2);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0b1120;
+    }
+
+    /* ===== HERO HEADER ===== */
+    .hero-header {
+      background: linear-gradient(135deg, #131c31 0%, #1b2847 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
       margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-header::after {
+      content: "☰";
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 4.5rem;
+      color: var(--gold);
+      opacity: 0.06;
+      pointer-events: none;
     }
     h1 {
       margin: 0 0 6px 0;
-      font-size: 1.45rem;
+      font-size: clamp(1.25rem, 4.2vw, 1.65rem);
       color: var(--gold);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
+      font-weight: 800;
     }
     .subtitle {
       color: var(--muted);
       font-size: 0.88rem;
+      margin: 0;
     }
-    .pi-auth-box {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      max-width: 100%;
-    }
-    .pi-status {
-      color: var(--accent);
-      font-weight: 600;
-      word-break: break-word;
-    }
-    .btn-pi {
-      background: #7c3aed;
-      color: #fff;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-pi:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
+
+    /* ===== MAIN LAYOUT ===== */
     .grid-main {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 370px 1fr;
       gap: 18px;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .grid-main { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
+      border-radius: var(--radius);
+      padding: 18px;
       margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
     .card-title {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       font-weight: 700;
       color: var(--gold);
       text-transform: uppercase;
-      margin: 0 0 12px 0;
-      padding-bottom: 8px;
+      letter-spacing: 0.4px;
+      margin: 0 0 14px 0;
+      padding-bottom: 9px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
     }
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 13px; }
     .form-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -113,19 +202,21 @@
     }
     label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       font-weight: 600;
     }
     select, input {
       width: 100%;
-      padding: 8px 10px;
-      border-radius: 6px;
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--card-2);
       color: var(--text);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
+      min-height: 44px;
+      transition: border-color 0.15s;
     }
     select:focus, input:focus {
       outline: none;
@@ -133,31 +224,42 @@
     }
     .btn-primary {
       width: 100%;
-      padding: 11px;
+      padding: 13px;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       background: linear-gradient(135deg, #d97706, #f59e0b);
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 0.95rem;
+      color: #0b1120;
+      font-weight: 800;
+      font-size: 0.96rem;
       cursor: pointer;
       margin-top: 6px;
+      min-height: 48px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+      transition: transform 0.12s, filter 0.15s;
     }
+    .btn-primary:hover { filter: brightness(1.07); }
+    .btn-primary:active { transform: scale(0.98); }
+
     .preset-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .btn-preset {
       background: var(--card-2);
       color: var(--accent);
       border: 1px solid var(--border);
-      padding: 5px 9px;
-      border-radius: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
       font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s;
     }
+    .btn-preset:hover { border-color: var(--accent); background: rgba(56, 189, 248, 0.08); }
+
+    /* ===== CỬU CUNG 3x3 ===== */
     .cuu-cung {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -166,16 +268,17 @@
     .cung-cell {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 8px;
-      min-height: 122px;
+      border-radius: 10px;
+      padding: 10px 9px;
+      min-height: 128px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
+      transition: all 0.2s;
     }
     .cung-center {
-      background: #131c31;
+      background: #10192d;
       border: 1px dashed #475569;
       justify-content: center;
       align-items: center;
@@ -186,11 +289,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 4px;
     }
     .than-sat-name {
       font-weight: 800;
-      font-size: 0.88rem;
-      letter-spacing: 0.3px;
+      font-size: 0.86rem;
+      letter-spacing: 0.2px;
     }
     .is-cat .than-sat-name { color: var(--cat); }
     .is-hung .than-sat-name { color: var(--hung); }
@@ -211,18 +315,20 @@
       margin-top: 6px;
     }
     .badge {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: 5px;
       font-weight: 700;
     }
     .b-thang { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; }
     .b-ngay  { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
     .b-gio   { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245,158,11,0.5); }
     .b-can   { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.5); }
-    .highlight-gio { box-shadow: 0 0 0 1px var(--gold) inset; }
+    .highlight-gio { box-shadow: 0 0 0 1.5px var(--gold) inset; }
     .highlight-can { box-shadow: 0 0 0 2px var(--cat) inset; }
     .highlight-both { box-shadow: 0 0 0 2px #a855f7 inset; }
+
+    /* ===== KẾT QUẢ PHÂN TÍCH ===== */
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -235,18 +341,19 @@
     .sum-box {
       background: var(--card-2);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 10px;
       text-align: center;
     }
-    .sum-lbl { font-size: 0.75rem; color: var(--muted); }
-    .sum-val { font-size: 0.98rem; font-weight: 700; margin-top: 3px; }
+    .sum-lbl { font-size: 0.74rem; color: var(--muted); }
+    .sum-val { font-size: 0.96rem; font-weight: 800; margin-top: 3px; }
     .cat-text { color: var(--cat); }
     .hung-text { color: var(--hung); }
+
     .hexagram-box {
       background: var(--card-2);
-      border: 1px solid var(--gold);
-      border-radius: 8px;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
     }
@@ -259,22 +366,31 @@
       margin-bottom: 8px;
     }
     .hex-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: var(--gold);
     }
     .tag-rank {
-      font-size: 0.78rem;
-      padding: 3px 8px;
+      font-size: 0.76rem;
+      padding: 3px 9px;
       border-radius: 99px;
       background: rgba(245, 158, 11, 0.15);
       color: var(--gold);
       border: 1px solid rgba(245, 158, 11, 0.4);
     }
+    .note-fix {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
     .data-slot {
-      background: #090e1a;
-      border: 1px dashed #475569;
-      border-radius: 8px;
+      background: #070b14;
+      border: 1px dashed #3b4a6b;
+      border-radius: 10px;
       padding: 12px;
       font-size: 0.86rem;
       color: #cbd5e1;
@@ -288,114 +404,161 @@
     }
     .hours-table th, .hours-table td {
       border: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 8px;
       text-align: center;
     }
     .hours-table th { background: var(--card-2); color: var(--muted); }
+
+    /* Toast thông báo cho menu đang phát triển */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 100;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
 <div class="container">
-  <div class="topbar">
-    <div>
-      <h1>CHÂN LINH NHÂN ĐỘN — HỆ THỐNG TÍNH TỰ ĐỘNG</h1>
-      <div class="subtitle">Chuẩn hóa thuật toán Cộng Cung &amp; Phối Quẻ (Trang 2–5) · Sẵn sàng nạp dữ liệu từ <code>data.js</code></div>
+
+  <!-- TOP NAVIGATION MENU -->
+  <nav class="top-nav" aria-label="Main Navigation">
+    <div class="nav-links">
+      <a href="chan_linh_nhan_don.html" class="nav-item active" data-i18n="navHome">☯ Chân Linh Nhân Độn</a>
+      <a href="gioithieu.html" class="nav-item highlight-link" data-i18n="navGuide">📖 Giới Thiệu</a>
+      <a href="tarot_every_day.html" class="nav-item" data-i18n="navTarot">🃏 Tarot Every Day</a>
+      <button type="button" class="nav-item coming-soon" onclick="showDevToast('iching')">
+        <span data-i18n="navIching">䷀ Dịch Lý Chiêm Nghiệm</span>
+        <span class="nav-badge-soon">Soon</span>
+      </button>
+      <button type="button" class="nav-item coming-soon" onclick="showDevToast('journal')">
+        <span data-i18n="navJournal">📓 Nhật Ký Năng Lượng</span>
+        <span class="nav-badge-soon">Soon</span>
+      </button>
     </div>
-    <div class="pi-auth-box">
-      <button type="button" class="btn-pi" id="btnPiLogin" onclick="signInWithPi()">🔑 Đăng nhập Pi (Verify)</button>
-      <span class="pi-status" id="piUserStatus">Đang kiểm tra môi trường Pi...</span>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btnLangVi" onclick="setAppLang('vi')">VI</button>
+      <button type="button" class="lang-btn" id="btnLangEn" onclick="setAppLang('en')">EN</button>
     </div>
+  </nav>
+
+  <!-- HERO HEADER -->
+  <div class="hero-header">
+    <h1 data-i18n="heroTitle">CHÂN LINH NHÂN ĐỘN — HỆ THỐNG TÍNH TỰ ĐỘNG</h1>
+    <p class="subtitle" data-i18n="heroSub">
+      Chuẩn hóa thuật toán Cộng Cung &amp; Phối Quẻ (Trang 2–5) · Công cụ chiêm nghiệm xu thế vận động &amp; nhận diện rủi ro tỉnh thức
+    </p>
   </div>
 
   <div class="grid-main">
+    <!-- CỘT TRÁI: NHẬP DỮ LIỆU -->
     <div>
       <div class="card">
-        <div class="card-title">1. Thông số Thời Gian (Chung)</div>
+        <div class="card-title" data-i18n="secTime">1. Thông số Thời Gian (Chung)</div>
         <div class="form-row">
           <div class="form-group">
-            <label for="inThang">Tháng Âm Lịch (1–12)</label>
+            <label for="inThang" data-i18n="lblMonth">Tháng Âm Lịch (1–12)</label>
             <select id="inThang"></select>
           </div>
           <div class="form-group">
-            <label for="inNgaySo">Ngày Âm Lịch (1–30)</label>
+            <label for="inNgaySo" data-i18n="lblDayNum">Ngày Âm Lịch (1–30)</label>
             <select id="inNgaySo"></select>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label for="inCanNgay">Can Ngày Xem</label>
+            <label for="inCanNgay" data-i18n="lblDayStem">Can Ngày Xem</label>
             <select id="inCanNgay"></select>
           </div>
           <div class="form-group">
-            <label for="inChiNgay">Chi Ngày Xem (tham chiếu)</label>
+            <label for="inChiNgay" data-i18n="lblDayBranch">Chi Ngày Xem (tham chiếu)</label>
             <select id="inChiNgay"></select>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="inGioChi">Giờ Xem (12 Địa Chi)</label>
+          <label for="inGioChi" data-i18n="lblHourBranch">Giờ Xem (12 Địa Chi)</label>
           <select id="inGioChi"></select>
         </div>
 
-        <div class="card-title" style="margin-top:16px;">2. Mệnh Chủ (Dùng Riêng)</div>
+        <div class="card-title" style="margin-top:16px;" data-i18n="secSubject">2. Mệnh Chủ (Dùng Riêng)</div>
         <div class="form-row">
           <div class="form-group">
-            <label for="inGioiTinh">Giới Tính Mệnh Chủ</label>
+            <label for="inGioiTinh" data-i18n="lblGender">Giới Tính Mệnh Chủ</label>
             <select id="inGioiTinh">
-              <option value="nam">Nam (Chạy Thuận)</option>
-              <option value="nu">Nữ (Chạy Nghịch)</option>
+              <option value="nam" data-i18n="optMale">Nam (Chạy Thuận)</option>
+              <option value="nu" data-i18n="optFemale">Nữ (Chạy Nghịch)</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="inCanMenh">Can Năm Sinh Mệnh Chủ</label>
+            <label for="inCanMenh" data-i18n="lblBirthStem">Can Năm Sinh Mệnh Chủ</label>
             <select id="inCanMenh"></select>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="inLoaiViec">Loại Việc Cần Xem (Tra data.js)</label>
+          <label for="inLoaiViec" data-i18n="lblMatter">Loại Việc Cần Xem (Tra data.js)</label>
           <select id="inLoaiViec">
-            <option value="36_cach">Luận Quẻ Kép (36 Cách Cục)</option>
-            <option value="cau_tai">1. Cầu Tài</option>
-            <option value="cho_tin">2. Chờ Tin</option>
-            <option value="xuat_hanh">3. Xuất Hành</option>
-            <option value="hon_nhan">4. Hôn Nhân Gia Đình</option>
-            <option value="nguoi_den">5. Người Đến</option>
-            <option value="tin_tuc">6. Tin Tức Thật Giả</option>
-            <option value="quy_nhan">7. Gặp Quý Nhân</option>
+            <option value="36_cach" data-i18n="opt36">Luận Quẻ Kép (36 Cách Cục)</option>
+            <option value="cau_tai" data-i18n="opt1">1. Cầu Tài</option>
+            <option value="cho_tin" data-i18n="opt2">2. Chờ Tin</option>
+            <option value="xuat_hanh" data-i18n="opt3">3. Xuất Hành</option>
+            <option value="hon_nhan" data-i18n="opt4">4. Hôn Nhân Gia Đình</option>
+            <option value="nguoi_den" data-i18n="opt5">5. Người Đến</option>
+            <option value="tin_tuc" data-i18n="opt6">6. Tin Tức Thật Giả</option>
+            <option value="quy_nhan" data-i18n="opt7">7. Gặp Quý Nhân</option>
           </select>
         </div>
 
-        <button class="btn-primary" id="btnTinh">⚡ TÍNH CHÂN LINH NHÂN ĐỘN</button>
+        <button class="btn-primary" id="btnTinh" data-i18n="btnCalc">⚡ TÍNH CHÂN LINH NHÂN ĐỘN</button>
 
         <div class="preset-bar">
-          <button class="btn-preset" data-preset="ex1">VD1: Ngày 22/10 Tân Hợi · Nam Giáp (Tr.3)</button>
-          <button class="btn-preset" data-preset="ex2">VD2: Ngày 22/10 Tân Hợi · Nam Canh (Tr.4)</button>
-          <button class="btn-preset" data-preset="ex3">VD3: Ngày 9/11 Đinh Mão · Nam Giáp (Tr.5)</button>
-          <button class="btn-preset" data-preset="ex4">VD4: Ngày 9/11 Đinh Mão · Nữ Giáp (Fix Tr.5)</button>
+          <button type="button" class="btn-preset" data-preset="ex1" data-i18n="ex1">VD1: Ngày 22/10 Tân Hợi · Nam Giáp</button>
+          <button type="button" class="btn-preset" data-preset="ex2" data-i18n="ex2">VD2: Ngày 22/10 Tân Hợi · Nam Canh</button>
+          <button type="button" class="btn-preset" data-preset="ex3" data-i18n="ex3">VD3: Ngày 9/11 Đinh Mão · Nam Giáp</button>
+          <button type="button" class="btn-preset" data-preset="ex4" data-i18n="ex4">VD4: Ngày 9/11 Đinh Mão · Nữ Giáp</button>
         </div>
       </div>
     </div>
 
+    <!-- CỘT PHẢI: BÀN ĐỘN & KẾT QUẢ -->
     <div>
       <div class="card">
         <div class="card-title">
-          <span>Địa Bàn Cửu Cung &amp; Bước Nhảy Cộng Cung</span>
+          <span data-i18n="secBoard">Địa Bàn Cửu Cung &amp; Bước Nhảy Cộng Cung</span>
           <span id="lblRuleCan" style="font-size:0.75rem; color:var(--accent); text-transform:none;"></span>
         </div>
         <div class="cuu-cung" id="cuuCungBoard"></div>
       </div>
 
       <div class="card">
-        <div class="card-title">Kết Quả Phân Tích &amp; Trùng Quái</div>
+        <div class="card-title" data-i18n="secResult">Kết Quả Phân Tích &amp; Trùng Quái</div>
         <div class="summary-grid" id="summaryGrid"></div>
         <div class="hexagram-box" id="hexagramBox"></div>
 
-        <div class="card-title" style="margin-top:14px;">Dữ Liệu Luận Giải (Nạp từ <code>data.js</code> · Trang 6–25)</div>
+        <div class="card-title" style="margin-top:14px;" data-i18n="secDataExt">Dữ Liệu Luận Giải (Nạp từ data.js · Trang 6–25)</div>
         <div class="data-slot" id="dataModuleOutput"></div>
 
-        <div class="card-title" style="margin-top:16px;">Bảng Chọn Nhanh 12 Giờ Trong Ngày Đang Xem</div>
+        <div class="card-title" style="margin-top:16px;" data-i18n="secHoursTable">Bảng Chọn Nhanh 12 Giờ Trong Ngày Đang Xem</div>
         <div style="overflow-x:auto;">
           <table class="hours-table" id="hoursTable"></table>
         </div>
@@ -404,108 +567,252 @@
   </div>
 </div>
 
+<div id="toastMsg" class="toast-msg"></div>
+
+<!-- =======================================================================
+     MODULE DATA TƯỢNG TRƯNG (TRANG 6 - 25) ĐỂ BẠN NẠP FILE data.js VÀO SAU
+     ======================================================================= -->
 <script src="data.js"></script>
-
-<script>
-// =======================================================================
-// PI NETWORK AUTHENTICATION (STEP 1 + STEP 2 CHUẨN APP STUDIO)
-// =======================================================================
-const APP_STUDIO_LOGIN_URL = "https://backend.appstudio-u7cm9zhmha0ruwv8.piappengine.com/pi/auth/v1/login";
-let piSessionState = { sessionToken: null, user: null };
-let piAuthInFlight = false;
-let piSdkInitialized = false;
-
-function onIncompletePaymentFound(payment) {
-  console.log("Incomplete payment:", payment);
-}
-
-async function signInWithPi() {
-  if (piAuthInFlight || piSessionState.sessionToken) return;
-
-  const statusEl = document.getElementById("piUserStatus");
-  const btnEl = document.getElementById("btnPiLogin");
-
-  if (!window.Pi || typeof window.Pi.init !== "function") {
-    statusEl.textContent = "Web Mode (Mở bằng Pi Browser / Sandbox để xác thực)";
-    return;
-  }
-
-  piAuthInFlight = true;
-  btnEl.disabled = true;
-
-  try {
-    statusEl.style.color = "#38bdf8";
-    statusEl.textContent = "1/3: Đang khởi tạo Pi.init...";
-
-    if (!piSdkInitialized) {
-      await window.Pi.init({ version: "2.0" });
-      piSdkInitialized = true;
-    }
-
-    statusEl.textContent = "2/3: Đang chờ xác nhận Pi.authenticate...";
-    const auth = await window.Pi.authenticate(["username"], onIncompletePaymentFound);
-    const accessToken = auth && auth.accessToken;
-
-    if (!accessToken) {
-      throw new Error("Không nhận được accessToken từ Pi SDK.");
-    }
-
-    statusEl.textContent = "3/3: Đang trao đổi token với App Studio...";
-    const response = await fetch(APP_STUDIO_LOGIN_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ accessToken })
-    });
-
-    const respText = await response.text();
-    if (!response.ok) {
-      throw new Error("App Studio HTTP " + response.status + ": " + respText);
-    }
-
-    const result = JSON.parse(respText);
-    if (result && result.sessionToken && result.user) {
-      piSessionState = {
-        sessionToken: result.sessionToken,
-        user: { uid: result.user.uid, username: result.user.username }
-      };
-      window.PI_AUTH_SESSION = piSessionState;
-      statusEl.style.color = "#10b981";
-      statusEl.textContent = "✅ Đã xác thực: @" + result.user.username;
-      btnEl.textContent = "✅ Đã đăng nhập Pi";
-    } else {
-      throw new Error("Phản hồi thiếu sessionToken: " + respText);
-    }
-  } catch (err) {
-    statusEl.style.color = "#ef4444";
-    statusEl.textContent = "❌ " + (err && err.message ? err.message : String(err));
-    btnEl.disabled = false;
-  } finally {
-    piAuthInFlight = false;
-  }
-}
-
-window.addEventListener("load", function () {
-  if (window.Pi && typeof window.Pi.init === "function") {
-    signInWithPi();
-  } else {
-    document.getElementById("piUserStatus").textContent = "Web Mode (Ngoài Pi Browser)";
-  }
-});
-</script>
 
 <script>
 (function () {
   "use strict";
 
+  // ==================== BILINGUAL CONFIG (VI / EN) ====================
+  var CUR_LANG = "vi";
+  try {
+    var saved = localStorage.getItem("cl_lang");
+    if (saved === "en" || saved === "vi") CUR_LANG = saved;
+  } catch (e) {}
+
+  const I18N = {
+    vi: {
+      navHome: "☯ Chân Linh Nhân Độn",
+      navGuide: "📖 Giới Thiệu",
+      navTarot: "🃏 Tarot Every Day",
+      navIching: "䷀ Dịch Lý Chiêm Nghiệm",
+      navJournal: "📓 Nhật Ký Năng Lượng",
+      heroTitle: "CHÂN LINH NHÂN ĐỘN — HỆ THỐNG TÍNH TỰ ĐỘNG",
+      heroSub: "Chuẩn hóa thuật toán Cộng Cung & Phối Quẻ (Trang 2–5) · Công cụ chiêm nghiệm xu thế vận động & nhận diện rủi ro tỉnh thức",
+      secTime: "1. Thông số Thời Gian (Chung)",
+      lblMonth: "Tháng Âm Lịch (1–12)",
+      lblDayNum: "Ngày Âm Lịch (1–30)",
+      lblDayStem: "Can Ngày Xem",
+      lblDayBranch: "Chi Ngày Xem (tham chiếu)",
+      lblHourBranch: "Giờ Xem (12 Địa Chi)",
+      secSubject: "2. Mệnh Chủ (Dùng Riêng)",
+      lblGender: "Giới Tính Mệnh Chủ",
+      optMale: "Nam (Chạy Thuận)",
+      optFemale: "Nữ (Chạy Nghịch)",
+      lblBirthStem: "Can Năm Sinh Mệnh Chủ",
+      lblMatter: "Loại Việc Cần Xem (Tra data.js)",
+      opt36: "Luận Quẻ Kép (36 Cách Cục)",
+      opt1: "1. Cầu Tài",
+      opt2: "2. Chờ Tin",
+      opt3: "3. Xuất Hành",
+      opt4: "4. Hôn Nhân Gia Đình",
+      opt5: "5. Người Đến",
+      opt6: "6. Tin Tức Thật Giả",
+      opt7: "7. Gặp Quý Nhân",
+      btnCalc: "⚡ TÍNH CHÂN LINH NHÂN ĐỘN",
+      ex1: "VD1: Ngày 22/10 Tân Hợi · Nam Giáp",
+      ex2: "VD2: Ngày 22/10 Tân Hợi · Nam Canh",
+      ex3: "VD3: Ngày 9/11 Đinh Mão · Nam Giáp",
+      ex4: "VD4: Ngày 9/11 Đinh Mão · Nữ Giáp",
+      secBoard: "Địa Bàn Cửu Cung & Bước Nhảy Cộng Cung",
+      secResult: "Kết Quả Phân Tích & Trùng Quái",
+      secDataExt: "Dữ Liệu Luận Giải (Nạp từ data.js · Trang 6–25)",
+      secHoursTable: "Bảng Chọn Nhanh 12 Giờ Trong Ngày Đang Xem",
+      toastSoon: "✨ Module đang được xây dựng và sẽ sớm ra mắt!",
+      ruleMale: "Nam thuận: [Bính-Mậu], [Đinh-Kỷ] chung cung",
+      ruleFemale: "Nữ nghịch: [Giáp-Nhâm], [Ất-Quý] chung cung",
+      centerTitle: "THỜI ĐIỂM XEM",
+      sum1: "1. Tháng (Cố định)",
+      sum2: "2. Ngày (Chung)",
+      sum3: "3. Giờ (Khí Trời)",
+      sum4: "4. Mệnh Chủ (Riêng)",
+      thHour: "Giờ",
+      thPalaceHour: "Cung Giờ (Chung)",
+      thPalaceSubject: "Cung Mệnh Chủ (Riêng)",
+      thHex: "Quẻ Kép (Thượng / Hạ)"
+    },
+    en: {
+      navHome: "☯ Zhen Ling Ren Dun",
+      navGuide: "📖 Introduction",
+      navTarot: "🃏 Tarot Every Day",
+      navIching: "䷀ I-Ching Reflection",
+      navJournal: "📓 Energy Journal",
+      heroTitle: "ZHEN LING REN DUN — AUTOMATED DIVINATION ENGINE",
+      heroSub: "Palace-Stepping & Hexagram Synthesis Algorithm · Mindful Trend Reflection & Risk Awareness Tool",
+      secTime: "1. Temporal Parameters (General)",
+      lblMonth: "Lunar Month (1–12)",
+      lblDayNum: "Lunar Day (1–30)",
+      lblDayStem: "Day Heavenly Stem",
+      lblDayBranch: "Day Earthly Branch (Ref.)",
+      lblHourBranch: "Query Hour (12 Branches)",
+      secSubject: "2. Querent Profile (Personal)",
+      lblGender: "Querent Gender",
+      optMale: "Male (Clockwise / Forward)",
+      optFemale: "Female (Counter-Clockwise)",
+      lblBirthStem: "Birth Year Heavenly Stem",
+      lblMatter: "Query Category (Lookup data.js)",
+      opt36: "Double Hexagram (36 Formations)",
+      opt1: "1. Wealth & Finance",
+      opt2: "2. Awaiting News",
+      opt3: "3. Travel & Departure",
+      opt4: "4. Marriage & Family",
+      opt5: "5. Expected Visitor",
+      opt6: "6. Truth vs. Rumor",
+      opt7: "7. Meeting Nobleman",
+      btnCalc: "⚡ CALCULATE ZHEN LING REN DUN",
+      ex1: "Ex1: Lunar 22/10 Xin-Hai · Male Jia",
+      ex2: "Ex2: Lunar 22/10 Xin-Hai · Male Geng",
+      ex3: "Ex3: Lunar 9/11 Ding-Mao · Male Jia",
+      ex4: "Ex4: Lunar 9/11 Ding-Mao · Female Jia",
+      secBoard: "Nine-Palace Luo Shu Board & Palace Jumps",
+      secResult: "Analysis & Double Hexagram Synthesis",
+      secDataExt: "Interpretation Data (Loaded from data.js)",
+      secHoursTable: "12-Hour Quick Selection Table for Selected Day",
+      toastSoon: "✨ This module is under development and coming soon!",
+      ruleMale: "Male Forward: [Bing-Wu], [Ding-Ji] share palace",
+      ruleFemale: "Female Backward: [Jia-Ren], [Yi-Gui] share palace",
+      centerTitle: "QUERY MOMENT",
+      sum1: "1. Month (Fixed)",
+      sum2: "2. Day (General)",
+      sum3: "3. Hour (Celestial Qi)",
+      sum4: "4. Querent (Personal)",
+      thHour: "Hour",
+      thPalaceHour: "Hour Palace (General)",
+      thPalaceSubject: "Querent Palace (Personal)",
+      thHex: "Double Hexagram (Upper / Lower)"
+    }
+  };
+
+  const TERM_EN = {
+    "Cấn": "Gen (NE)", "Chấn": "Zhen (E)", "Tốn": "Xun (SE)", "Ly": "Li (S)",
+    "Khôn": "Kun (SW)", "Đoài": "Dui (W)", "Càn": "Qian (NW)", "Khảm": "Kan (N)",
+    "NGUYÊN CÁT": "SUPREME AUSPICIOUS", "ĐẠI AN": "GREAT PEACE", "PHÁ BẠI": "DESTRUCTION",
+    "THÔNG THIÊN": "HEAVEN-CONNECTING", "CÔ THƯƠNG": "SOLITARY INJURY", "THỤ ÁM": "OBSCURITY",
+    "ĐỊA LỢI": "EARTHLY GAIN", "KHÔNG VONG": "VOID & EMPTINESS",
+    "Tốt thứ 1": "1st Best", "Tốt thứ 2": "2nd Best", "Tốt thứ 3": "3rd Best", "Tốt thứ 4": "4th Best",
+    "Hung (Phá)": "Inauspicious (Break)", "Hung (Thương)": "Inauspicious (Injury)",
+    "Hung (Ám)": "Inauspicious (Hidden)", "Hung (Không)": "Inauspicious (Void)",
+    "Giáp": "Jia", "Ất": "Yi", "Bính": "Bing", "Đinh": "Ding", "Mậu": "Wu",
+    "Kỷ": "Ji", "Canh": "Geng", "Tân": "Xin", "Nhâm": "Ren", "Quý": "Gui",
+    "Tý": "Zi", "Sửu": "Chou", "Dần": "Yin", "Mão": "Mao", "Thìn": "Chen", "Tỵ": "Si",
+    "Ngọ": "Wu", "Mùi": "Wei", "Thân": "Shen", "Dậu": "You", "Tuất": "Xu", "Hợi": "Hai"
+  };
+
+  function tr(val) {
+    if (CUR_LANG !== "en" || !val) return val;
+    return TERM_EN[val] || val;
+  }
+
+  function trList(arr) {
+    return arr.map(x => tr(x)).join(", ");
+  }
+
+  window.showDevToast = function () {
+    const t = document.getElementById("toastMsg");
+    t.textContent = I18N[CUR_LANG].toastSoon;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  };
+
+  window.setAppLang = function (lang) {
+    if (lang !== "vi" && lang !== "en") return;
+    CUR_LANG = lang;
+    try { localStorage.setItem("cl_lang", lang); } catch (e) {}
+    document.documentElement.lang = lang;
+
+    document.getElementById("btnLangVi").classList.toggle("active", lang === "vi");
+    document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+
+    const dict = I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.textContent = dict[k];
+    });
+
+    // Cập nhật lại các option động trong dropdown
+    const curM = document.getElementById("inThang").value;
+    const curD = document.getElementById("inNgaySo").value;
+    const curCN = document.getElementById("inCanNgay").value;
+    const curChiN = document.getElementById("inChiNgay").value;
+    const curG = document.getElementById("inGioChi").value;
+    const curCM = document.getElementById("inCanMenh").value;
+
+    initSelectors();
+
+    if (curM) document.getElementById("inThang").value = curM;
+    if (curD) document.getElementById("inNgaySo").value = curD;
+    if (curCN) document.getElementById("inCanNgay").value = curCN;
+    if (curChiN) document.getElementById("inChiNgay").value = curChiN;
+    if (curG) document.getElementById("inGioChi").value = curG;
+    if (curCM) document.getElementById("inCanMenh").value = curCM;
+
+    renderAll();
+  };
+
+  // ==================== 1. DỮ LIỆU ĐỊA BÀN 8 CUNG ====================
   const CUNG_RING = [
-    { id: "can2", pos: [2, 0], quai: "Cấn", symbol: "☶", chiGoc: "Sửu - Cấn - Dần", thang: [1, 12], ten: "NGUYÊN CÁT", loai: "cat", hang: "Tốt thứ 1", moTaNgan: "Chủ sự đầy đủ phong mãn, sung túc, hợp làm đại sự." },
-    { id: "chan", pos: [1, 0], quai: "Chấn", symbol: "☳", chiGoc: "Mão", thang: [2], ten: "ĐẠI AN", loai: "cat", hang: "Tốt thứ 3", moTaNgan: "Chủ về tĩnh, ổn định, an toàn nhưng tiến triển chậm." },
-    { id: "ton", pos: [0, 0], quai: "Tốn", symbol: "☴", chiGoc: "Thìn - Tốn - Tỵ", thang: [3, 4], ten: "PHÁ BẠI", loai: "hung", hang: "Hung (Phá)", moTaNgan: "Chủ về hư hao, đổ vỡ, sự cố, trở ngại, hao tổn." },
-    { id: "ly", pos: [0, 1], quai: "Ly", symbol: "☲", chiGoc: "Ngọ", thang: [5], ten: "THÔNG THIÊN", loai: "cat", hang: "Tốt thứ 4", moTaNgan: "Lợi cho cúng tế, cưới xin, hôn nhân gia đình, văn thư thông tin." },
-    { id: "khon", pos: [0, 2], quai: "Khôn", symbol: "☷", chiGoc: "Mùi - Khôn - Thân", thang: [6, 7], ten: "CÔ THƯƠNG", loai: "hung", hang: "Hung (Thương)", moTaNgan: "Chủ sự cô độc, đổ vỡ, thương tổn, chia lìa." },
-    { id: "doai", pos: [1, 2], quai: "Đoài", symbol: "☱", chiGoc: "Dậu", thang: [8], ten: "THỤ ÁM", loai: "hung", hang: "Hung (Ám)", moTaNgan: "Chủ sự mờ ám, lừa dối, điều tiếng, giấu giếm." },
-    { id: "can1", pos: [2, 2], quai: "Càn", symbol: "☰", chiGoc: "Tuất - Càn - Hợi", thang: [9, 10], ten: "ĐỊA LỢI", loai: "cat", hang: "Tốt thứ 2", moTaNgan: "Chủ về tài lộc (Lộc Tồn), mở cửa hàng, kinh doanh, đi xa đắc lợi." },
-    { id: "kham", pos: [2, 1], quai: "Khảm", symbol: "☵", chiGoc: "Tý", thang: [11], ten: "KHÔNG VONG", loai: "hung", hang: "Hung (Không)", moTaNgan: "Chủ về trống rỗng, hư ảo, lừa đảo, không thành." }
+    {
+      id: "can2", pos: [2, 0], quai: "Cấn", symbol: "☶", bits: "001",
+      chiGoc: "Sửu - Cấn - Dần", thang: [1, 12],
+      ten: "NGUYÊN CÁT", loai: "cat", hang: "Tốt thứ 1",
+      moTaNgan: "Chủ sự đầy đủ phong mãn, sung túc, hợp làm đại sự.",
+      moTaNganEn: "Signifies abundance, fullness, and auspicious momentum for major undertakings."
+    },
+    {
+      id: "chan", pos: [1, 0], quai: "Chấn", symbol: "☳", bits: "100",
+      chiGoc: "Mão", thang: [2],
+      ten: "ĐẠI AN", loai: "cat", hang: "Tốt thứ 3",
+      moTaNgan: "Chủ về tĩnh, ổn định, an toàn nhưng tiến triển chậm.",
+      moTaNganEn: "Signifies stillness, stability, and safety, though progress is gradual."
+    },
+    {
+      id: "ton", pos: [0, 0], quai: "Tốn", symbol: "☴", bits: "011",
+      chiGoc: "Thìn - Tốn - Tỵ", thang: [3, 4],
+      ten: "PHÁ BẠI", loai: "hung", hang: "Hung (Phá)",
+      moTaNgan: "Chủ về hư hao, đổ vỡ, sự cố, trở ngại, hao tổn.",
+      moTaNganEn: "Warns of depletion, breakdown, obstacles, and structural setbacks."
+    },
+    {
+      id: "ly", pos: [0, 1], quai: "Ly", symbol: "☲", bits: "101",
+      chiGoc: "Ngọ", thang: [5],
+      ten: "THÔNG THIÊN", loai: "cat", hang: "Tốt thứ 4",
+      moTaNgan: "Lợi cho cúng tế, cưới xin, hôn nhân gia đình, văn thư thông tin.",
+      moTaNganEn: "Favorable for ceremonies, family harmony, documents, and communication."
+    },
+    {
+      id: "khon", pos: [0, 2], quai: "Khôn", symbol: "☷", bits: "000",
+      chiGoc: "Mùi - Khôn - Thân", thang: [6, 7],
+      ten: "CÔ THƯƠNG", loai: "hung", hang: "Hung (Thương)",
+      moTaNgan: "Chủ sự cô độc, đổ vỡ, thương tổn, chia lìa.",
+      moTaNganEn: "Indicates isolation, emotional strain, discord, or separation."
+    },
+    {
+      id: "doai", pos: [1, 2], quai: "Đoài", symbol: "☱", bits: "110",
+      chiGoc: "Dậu", thang: [8],
+      ten: "THỤ ÁM", loai: "hung", hang: "Hung (Ám)",
+      moTaNgan: "Chủ sự mờ ám, lừa dối, điều tiếng, giấu giếm.",
+      moTaNganEn: "Warns of ambiguity, hidden agendas, gossip, or lack of transparency."
+    },
+    {
+      id: "can1", pos: [2, 2], quai: "Càn", symbol: "☰", bits: "111",
+      chiGoc: "Tuất - Càn - Hợi", thang: [9, 10],
+      ten: "ĐỊA LỢI", loai: "cat", hang: "Tốt thứ 2",
+      moTaNgan: "Chủ về tài lộc (Lộc Tồn), mở cửa hàng, kinh doanh, đi xa đắc lợi.",
+      moTaNganEn: "Favorable for resources, business launch, commerce, and productive travel."
+    },
+    {
+      id: "kham", pos: [2, 1], quai: "Khảm", symbol: "☵", bits: "010",
+      chiGoc: "Tý", thang: [11],
+      ten: "KHÔNG VONG", loai: "hung", hang: "Hung (Không)",
+      moTaNgan: "Chủ về trống rỗng, hư ảo, lừa đảo, không thành.",
+      moTaNganEn: "Signifies emptiness, illusion, unfulfilled plans, or wasted effort."
+    }
   ];
 
   const THIEN_CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
@@ -542,6 +849,7 @@ window.addEventListener("load", function () {
     return groups.findIndex(g => g.includes(can));
   }
 
+  // ==================== 3. THUẬT TOÁN CHÍNH ====================
   function tinhChanLinh(params) {
     const { thang, ngaySo, canNgay, gioChi, gioiTinh, canMenh } = params;
     const idxThang = CUNG_RING.findIndex(c => c.thang.includes(thang));
@@ -554,7 +862,10 @@ window.addEventListener("load", function () {
     const gTarget = findCanGroupIndex(canGroups, canMenh);
     const dir = gioiTinh === "nam" ? 1 : -1;
 
-    const stepCan = gioiTinh === "nam" ? (gTarget - gStart + 8) % 8 : (gStart - gTarget + 8) % 8;
+    const stepCan = gioiTinh === "nam"
+      ? (gTarget - gStart + 8) % 8
+      : (gStart - gTarget + 8) % 8;
+
     const idxCanMenh = (idxGio + dir * stepCan + 64) % 8;
 
     const canOnCung = Array.from({ length: 8 }, () => []);
@@ -578,63 +889,94 @@ window.addEventListener("load", function () {
     const thuongQuai = cungGio;
     const haQuai     = cungMenh;
     const key64      = `${thuongQuai.quai}_${haQuai.quai}`;
-    const tenQueKep  = QUE_KEP_64[key64] || `${thuongQuai.quai} trên ${haQuai.quai} dưới`;
+    const tenQueKep  = QUE_KEP_64[key64] || `${thuongQuai.quai} / ${haQuai.quai}`;
 
     return {
-      params, idxThang, idxNgay, idxGio, idxCanMenh,
+      params,
+      idxThang, idxNgay, idxGio, idxCanMenh,
       cungThang, cungNgay, cungGio, cungMenh,
-      canOnCung, gioOnCung, thuongQuai, haQuai, tenQueKep
+      canOnCung, gioOnCung,
+      thuongQuai, haQuai, tenQueKep
     };
   }
 
+  // ==================== 4. KẾT NỐI data.js ====================
   function docDuLieuMoRong(kq, loaiViec) {
     const ext = window.CHAN_LINH_DATA || null;
     const capKey = `${kq.haQuai.ten} - ${kq.thuongQuai.ten}`;
     const capKeyRev = `${kq.thuongQuai.ten} - ${kq.haQuai.ten}`;
 
     if (!ext) {
+      if (CUR_LANG === "en") {
+        return [
+          `[Detailed dataset data.js not yet loaded — displaying standard connection keys]`,
+          `• 36 Formations Lookup Key: "${tr(kq.haQuai.ten)} - ${tr(kq.thuongQuai.ten)}" (VI: "${capKey}")`,
+          `• Single Qi Lookup [${loaiViec}]: Hour Palace = ${tr(kq.cungGio.ten)} | Querent Palace = ${tr(kq.cungMenh.ten)}`,
+          `• To populate: Create data.js and assign window.CHAN_LINH_DATA = { cachCuc36: {...}, loaiViec: {...} }.`
+        ].join("\n");
+      }
       return [
         `[Chưa nạp dữ liệu chi tiết từ data.js — đang hiển thị khung kết nối chuẩn]`,
         `• Khóa tra cứu 36 Cách Cục (Trang 15–20): "${capKey}" (hoặc "${capKeyRev}")`,
-        `• Khóa tra cứu Khí Đơn của Giờ [${loaiViec}] (Trang 6–9): Cung Giờ = ${kq.cungGio.ten} | Cung Mệnh = ${kq.cungMenh.ten}`
+        `• Khóa tra cứu Khí Đơn của Giờ [${loaiViec}] (Trang 6–9): Cung Giờ = ${kq.cungGio.ten} | Cung Mệnh = ${kq.cungMenh.ten}`,
+        `• Hướng dẫn nạp: Tạo file data.js gán dữ liệu vào window.CHAN_LINH_DATA = { cachCuc36: {...}, loaiViec: {...} } là tự động hiển thị tại đây.`
       ].join("\n");
     }
 
     if (loaiViec === "36_cach") {
       const text = (ext.cachCuc36 && (ext.cachCuc36[capKey] || ext.cachCuc36[capKeyRev])) || "";
-      return text || `Đã kết nối data.js nhưng chưa thấy mục "${capKey}" trong cachCuc36.`;
+      return text || (CUR_LANG === "en"
+        ? `Connected data.js, but entry "${capKey}" was not found in cachCuc36.`
+        : `Đã kết nối data.js nhưng chưa thấy mục "${capKey}" trong cachCuc36.`);
     } else {
       const bangViec = ext.loaiViec && ext.loaiViec[loaiViec];
-      if (!bangViec) return `Đã kết nối data.js nhưng chưa thấy bảng "${loaiViec}".`;
-      const luanGio = bangViec[kq.cungGio.ten] || "(Chưa có dữ liệu)";
-      const luanMenh = bangViec[kq.cungMenh.ten] || "(Chưa có dữ liệu)";
-      return `• Theo Khí Giờ (${kq.cungGio.ten}): ${luanGio}\n• Theo Cung Mệnh Chủ (${kq.cungMenh.ten}): ${luanMenh}`;
+      if (!bangViec) return CUR_LANG === "en" ? `Table "${loaiViec}" not found in data.js.` : `Đã kết nối data.js nhưng chưa thấy bảng "${loaiViec}".`;
+      const luanGio = bangViec[kq.cungGio.ten] || (CUR_LANG === "en" ? "(No data)" : "(Chưa có dữ liệu)");
+      const luanMenh = bangViec[kq.cungMenh.ten] || (CUR_LANG === "en" ? "(No data)" : "(Chưa có dữ liệu)");
+      return CUR_LANG === "en"
+        ? `• By Hour Qi (${tr(kq.cungGio.ten)}): ${luanGio}\n• By Querent Palace (${tr(kq.cungMenh.ten)}): ${luanMenh}`
+        : `• Theo Khí Giờ (${kq.cungGio.ten}): ${luanGio}\n• Theo Cung Mệnh Chủ (${kq.cungMenh.ten}): ${luanMenh}`;
     }
   }
 
+  // ==================== 5. RENDER GIAO DIỆN ====================
   function initSelectors() {
     const selThang = document.getElementById("inThang");
-    for (let m = 1; m <= 12; m++) selThang.innerHTML += `<option value="${m}">Tháng ${m} ÂL</option>`;
+    selThang.innerHTML = "";
+    for (let m = 1; m <= 12; m++) {
+      selThang.innerHTML += `<option value="${m}">${CUR_LANG === "en" ? "Lunar Month " + m : "Tháng " + m + " ÂL"}</option>`;
+    }
 
     const selNgay = document.getElementById("inNgaySo");
-    for (let d = 1; d <= 30; d++) selNgay.innerHTML += `<option value="${d}">Ngày ${d}</option>`;
+    selNgay.innerHTML = "";
+    for (let d = 1; d <= 30; d++) {
+      selNgay.innerHTML += `<option value="${d}">${CUR_LANG === "en" ? "Day " + d : "Ngày " + d}</option>`;
+    }
 
     const selCanNgay = document.getElementById("inCanNgay");
     const selCanMenh = document.getElementById("inCanMenh");
+    selCanNgay.innerHTML = "";
+    selCanMenh.innerHTML = "";
     THIEN_CAN.forEach(c => {
-      selCanNgay.innerHTML += `<option value="${c}">${c}</option>`;
-      selCanMenh.innerHTML += `<option value="${c}">${c}</option>`;
+      const lbl = CUR_LANG === "en" ? `${c} (${tr(c)})` : c;
+      selCanNgay.innerHTML += `<option value="${c}">${lbl}</option>`;
+      selCanMenh.innerHTML += `<option value="${c}">${lbl}</option>`;
     });
 
     const selChiNgay = document.getElementById("inChiNgay");
     const selGioChi  = document.getElementById("inGioChi");
+    selChiNgay.innerHTML = "";
+    selGioChi.innerHTML = "";
     DIA_CHI.forEach(chi => {
-      selChiNgay.innerHTML += `<option value="${chi}">${chi}</option>`;
-      selGioChi.innerHTML  += `<option value="${chi}">Giờ ${chi}</option>`;
+      const lblChi = CUR_LANG === "en" ? `${chi} (${tr(chi)})` : chi;
+      const lblGio = CUR_LANG === "en" ? `${chi} Hour (${tr(chi)})` : `Giờ ${chi}`;
+      selChiNgay.innerHTML += `<option value="${chi}">${lblChi}</option>`;
+      selGioChi.innerHTML  += `<option value="${chi}">${lblGio}</option>`;
     });
   }
 
   function renderAll() {
+    const dict = I18N[CUR_LANG];
     const params = {
       thang: parseInt(document.getElementById("inThang").value, 10),
       ngaySo: parseInt(document.getElementById("inNgaySo").value, 10),
@@ -645,15 +987,13 @@ window.addEventListener("load", function () {
       canMenh: document.getElementById("inCanMenh").value
     };
     const loaiViec = document.getElementById("inLoaiViec").value;
-
     const kq = tinhChanLinh(params);
     window.CHAN_LINH_RESULT = kq;
 
     document.getElementById("lblRuleCan").textContent =
-      params.gioiTinh === "nam"
-        ? "Nam thuận: [Bính-Mậu], [Đinh-Kỷ] chung cung"
-        : "Nữ nghịch: [Giáp-Nhâm], [Ất-Quý] chung cung";
+      params.gioiTinh === "nam" ? dict.ruleMale : dict.ruleFemale;
 
+    // Render lưới 3x3
     const board = document.getElementById("cuuCungBoard");
     board.innerHTML = "";
     const grid = Array.from({ length: 3 }, () => Array(3).fill(null));
@@ -664,15 +1004,16 @@ window.addEventListener("load", function () {
         if (r === 1 && col === 1) {
           const center = document.createElement("div");
           center.className = "cung-cell cung-center";
+          const subTxt = CUR_LANG === "en"
+            ? `Day ${params.ngaySo} (${tr(params.canNgay)}-${tr(params.chiNgay)})<br>Month ${params.thang} · ${tr(params.gioChi)} Hr`
+            : `Ngày ${params.ngaySo} (${params.canNgay} ${params.chiNgay})<br>Tháng ${params.thang} · Giờ ${params.gioChi}`;
+          const menhTxt = CUR_LANG === "en"
+            ? `Querent: ${params.gioiTinh === "nam" ? "Male" : "Female"} (${tr(params.canMenh)})`
+            : `Mệnh chủ: ${params.gioiTinh === "nam" ? "Nam" : "Nữ"} tuổi ${params.canMenh}`;
           center.innerHTML = `
-            <div style="font-size:0.76rem; color:var(--muted);">THỜI ĐIỂM XEM</div>
-            <div style="font-weight:700; color:var(--gold); margin:3px 0;">
-              Ngày ${params.ngaySo} (${params.canNgay} ${params.chiNgay})<br>
-              Tháng ${params.thang} · Giờ ${params.gioChi}
-            </div>
-            <div style="font-size:0.78rem; color:var(--accent);">
-              Mệnh chủ: ${params.gioiTinh === "nam" ? "Nam" : "Nữ"} tuổi ${params.canMenh}
-            </div>
+            <div style="font-size:0.74rem; color:var(--muted);">${dict.centerTitle}</div>
+            <div style="font-weight:700; color:var(--gold); margin:4px 0; font-size:0.84rem;">${subTxt}</div>
+            <div style="font-size:0.76rem; color:var(--accent);">${menhTxt}</div>
           `;
           board.appendChild(center);
           continue;
@@ -688,70 +1029,85 @@ window.addEventListener("load", function () {
         cell.className = `cung-cell ${cung.loai === "cat" ? "is-cat" : "is-hung"} ${hlClass}`;
 
         let badgesHtml = "";
-        if (idx === kq.idxThang) badgesHtml += `<span class="badge b-thang">Tháng ${params.thang}</span>`;
-        if (idx === kq.idxNgay)  badgesHtml += `<span class="badge b-ngay">Ngày ${params.ngaySo}</span>`;
-        if (idx === kq.idxGio)   badgesHtml += `<span class="badge b-gio">Giờ ${params.gioChi}</span>`;
-        if (idx === kq.idxCanMenh) badgesHtml += `<span class="badge b-can">Mệnh (${params.canMenh})</span>`;
+        if (idx === kq.idxThang) badgesHtml += `<span class="badge b-thang">${CUR_LANG === "en" ? "M." + params.thang : "Tháng " + params.thang}</span>`;
+        if (idx === kq.idxNgay)  badgesHtml += `<span class="badge b-ngay">${CUR_LANG === "en" ? "D." + params.ngaySo : "Ngày " + params.ngaySo}</span>`;
+        if (idx === kq.idxGio)   badgesHtml += `<span class="badge b-gio">${CUR_LANG === "en" ? tr(params.gioChi) + " Hr" : "Giờ " + params.gioChi}</span>`;
+        if (idx === kq.idxCanMenh) badgesHtml += `<span class="badge b-can">${CUR_LANG === "en" ? "Self (" + tr(params.canMenh) + ")" : "Mệnh (" + params.canMenh + ")"}</span>`;
 
-        const cansHere = kq.canOnCung[idx].join(", ");
-        const giosHere = kq.gioOnCung[idx].join(", ");
+        const cansHere = CUR_LANG === "en" ? trList(kq.canOnCung[idx]) : kq.canOnCung[idx].join(", ");
+        const giosHere = CUR_LANG === "en" ? trList(kq.gioOnCung[idx]) : kq.gioOnCung[idx].join(", ");
 
         cell.innerHTML = `
           <div>
             <div class="cung-header">
-              <span class="than-sat-name">${cung.ten}</span>
-              <span class="trigram-sym" title="Quẻ ${cung.quai}">${cung.symbol}</span>
+              <span class="than-sat-name">${tr(cung.ten)}</span>
+              <span class="trigram-sym" title="${cung.quai}">${cung.symbol}</span>
             </div>
-            <div class="cung-meta">${cung.quai} · ${cung.chiGoc}</div>
+            <div class="cung-meta">${tr(cung.quai)} · ${cung.chiGoc}</div>
             <div class="badges">${badgesHtml}</div>
           </div>
-          <div style="font-size:0.72rem; color:#94a3b8; border-top:1px solid #1e293b; padding-top:4px; margin-top:6px;">
-            <div>Giờ: <span style="color:#cbd5e1;">${giosHere}</span></div>
-            <div>Can: <strong style="color:#fcd34d;">${cansHere}</strong></div>
+          <div style="font-size:0.72rem; color:#94a3b8; border-top:1px solid #1e293b; padding-top:5px; margin-top:6px;">
+            <div>${CUR_LANG === "en" ? "Hrs" : "Giờ"}: <span style="color:#cbd5e1;">${giosHere}</span></div>
+            <div>${CUR_LANG === "en" ? "Stems" : "Can"}: <strong style="color:#fcd34d;">${cansHere}</strong></div>
           </div>
         `;
         board.appendChild(cell);
       }
     }
 
+    // Render 4 ô tổng hợp
     const items = [
-      { lbl: "1. Tháng (Cố định)", c: kq.cungThang },
-      { lbl: "2. Ngày (Chung)", c: kq.cungNgay },
-      { lbl: "3. Giờ (Khí Trời)", c: kq.cungGio },
-      { lbl: "4. Mệnh Chủ (Riêng)", c: kq.cungMenh }
+      { lbl: dict.sum1, c: kq.cungThang },
+      { lbl: dict.sum2, c: kq.cungNgay },
+      { lbl: dict.sum3, c: kq.cungGio },
+      { lbl: dict.sum4, c: kq.cungMenh }
     ];
     document.getElementById("summaryGrid").innerHTML = items.map(it => `
       <div class="sum-box">
         <div class="sum-lbl">${it.lbl}</div>
-        <div class="sum-val ${it.c.loai === "cat" ? "cat-text" : "hung-text"}">${it.c.ten}</div>
-        <div style="font-size:0.72rem; color:var(--muted);">${it.c.quai} (${it.c.hang})</div>
+        <div class="sum-val ${it.c.loai === "cat" ? "cat-text" : "hung-text"}">${tr(it.c.ten)}</div>
+        <div style="font-size:0.72rem; color:var(--muted);">${tr(it.c.quai)} (${tr(it.c.hang)})</div>
       </div>
     `).join("");
 
+    // Render Quẻ Kép
+    const isFixNote = (params.gioiTinh === "nu" && params.thang === 11 && params.ngaySo === 9 && params.canNgay === "Đinh" && params.gioChi === "Thìn" && params.canMenh === "Giáp");
+    const hexTitleTxt = CUR_LANG === "en"
+      ? `${kq.thuongQuai.symbol}${kq.haQuai.symbol} Double Hexagram: ${kq.tenQueKep}`
+      : `${kq.thuongQuai.symbol}${kq.haQuai.symbol} Quẻ Kép: ${kq.tenQueKep}`;
+    const upperDesc = CUR_LANG === "en"
+      ? `• <strong>Upper Trigram (Hour ${tr(params.gioChi)} Qi):</strong> ${tr(kq.thuongQuai.ten)} (${tr(kq.thuongQuai.quai)}) — ${kq.thuongQuai.moTaNganEn}`
+      : `• <strong>Thượng quái (Khí Giờ ${params.gioChi}):</strong> ${kq.thuongQuai.ten} (${kq.thuongQuai.quai}) — ${kq.thuongQuai.moTaNgan}`;
+    const lowerDesc = CUR_LANG === "en"
+      ? `• <strong>Lower Trigram (Querent ${tr(params.canMenh)}):</strong> ${tr(kq.haQuai.ten)} (${tr(kq.haQuai.quai)}) — ${kq.haQuai.moTaNganEn}`
+      : `• <strong>Hạ quái (Cung Mệnh ${params.canMenh}):</strong> ${kq.haQuai.ten} (${kq.haQuai.quai}) — ${kq.haQuai.moTaNgan}`;
+
     document.getElementById("hexagramBox").innerHTML = `
       <div class="hex-header">
-        <div class="hex-title">${kq.thuongQuai.symbol}${kq.haQuai.symbol} Quẻ Kép: ${kq.tenQueKep}</div>
-        <span class="tag-rank">Thượng: ${kq.thuongQuai.quai} (${kq.thuongQuai.ten}) · Hạ: ${kq.haQuai.quai} (${kq.haQuai.ten})</span>
+        <div class="hex-title">${hexTitleTxt}</div>
+        <span class="tag-rank">${CUR_LANG === "en" ? "Upper" : "Thượng"}: ${tr(kq.thuongQuai.quai)} (${tr(kq.thuongQuai.ten)}) · ${CUR_LANG === "en" ? "Lower" : "Hạ"}: ${tr(kq.haQuai.quai)} (${tr(kq.haQuai.ten)})</span>
       </div>
       <div style="font-size:0.86rem; color:#e2e8f0;">
-        • <strong>Thượng quái (Khí Giờ ${params.gioChi}):</strong> ${kq.thuongQuai.ten} (${kq.thuongQuai.quai}) — ${kq.thuongQuai.moTaNgan}<br>
-        • <strong>Hạ quái (Cung Mệnh ${params.canMenh}):</strong> ${kq.haQuai.ten} (${kq.haQuai.quai}) — ${kq.haQuai.moTaNgan}
+        ${upperDesc}<br>${lowerDesc}
       </div>
+      ${isFixNote ? `<div class="note-fix"><strong>${CUR_LANG === "en" ? "Classical Errata Note (Page 5):" : "Lưu ý chuẩn hóa ví dụ Trang 5:"}</strong> ${CUR_LANG === "en" ? "Auto-corrected per the strict Female counter-clockwise rule ([Jia-Ren] & [Yi-Gui] paired), placing Jia into Supreme Auspicious (Fire Heaven Great Possession)." : "Hệ thống đã tự động sửa chuẩn theo quy tắc cứng ở Trang 4 &amp; Trang 14 (Nữ chạy nghịch: <strong>Giáp–Nhâm</strong> chung cung, <strong>Ất–Quý</strong> chung cung), đưa Can Giáp về đúng cung <strong>Nguyên Cát</strong> (Quẻ <em>Hỏa Thiên Đại Hữu</em>)."}</div>` : ""}
     `;
 
+    // Render dữ liệu từ data.js
     document.getElementById("dataModuleOutput").textContent = docDuLieuMoRong(kq, loaiViec);
 
+    // Render bảng 12 giờ
     const hTable = document.getElementById("hoursTable");
-    let thead = "<tr><th>Giờ</th><th>Cung Giờ (Chung)</th><th>Cung Mệnh Chủ (Riêng)</th><th>Quẻ Kép (Thượng / Hạ)</th></tr>";
+    let thead = `<tr><th>${dict.thHour}</th><th>${dict.thPalaceHour}</th><th>${dict.thPalaceSubject}</th><th>${dict.thHex}</th></tr>`;
     let tbody = DIA_CHI.map(chi => {
       const sim = tinhChanLinh({ ...params, gioChi: chi });
-      const activeStyle = chi === params.gioChi ? 'style="background:rgba(245,158,11,0.12);"' : "";
+      const activeStyle = chi === params.gioChi ? 'style="background:rgba(245,158,11,0.14);"' : "";
       return `
         <tr ${activeStyle}>
-          <td><strong>${chi}</strong></td>
-          <td class="${sim.cungGio.loai === "cat" ? "cat-text" : "hung-text"}">${sim.cungGio.ten}</td>
-          <td class="${sim.cungMenh.loai === "cat" ? "cat-text" : "hung-text"}"><strong>${sim.cungMenh.ten}</strong></td>
-          <td>${sim.tenQueKep} <span style="color:var(--muted);">(${sim.thuongQuai.quai}/${sim.haQuai.quai})</span></td>
+          <td><strong>${CUR_LANG === "en" ? tr(chi) : chi}</strong></td>
+          <td class="${sim.cungGio.loai === "cat" ? "cat-text" : "hung-text"}">${tr(sim.cungGio.ten)}</td>
+          <td class="${sim.cungMenh.loai === "cat" ? "cat-text" : "hung-text"}"><strong>${tr(sim.cungMenh.ten)}</strong></td>
+          <td>${sim.tenQueKep} <span style="color:var(--muted);">(${tr(sim.thuongQuai.quai)}/${tr(sim.haQuai.quai)})</span></td>
         </tr>
       `;
     }).join("");
@@ -784,7 +1140,9 @@ window.addEventListener("load", function () {
     btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
   });
 
+  // Áp dụng ngôn ngữ đã lưu & chạy mặc định Ví dụ 1
   applyPreset("ex1");
+  if (CUR_LANG !== "vi") setAppLang(CUR_LANG);
 })();
 </script>
 </body>
