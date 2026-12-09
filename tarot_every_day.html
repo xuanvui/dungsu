@@ -918,7 +918,7 @@
         <button type="button" class="btn-primary" style="width:100%;" id="btnCastYesNo" data-i18n="btnCastYn">
           🪙 Gieo Đồng Xu Nhị Phân &amp; Rút Lá Soi Tiềm Thức
         </button>
-
+        <div id="ynInlineWarning" class="hidden" style="margin-top:10px; padding:9px 12px; border-radius:10px; background:rgba(244,63,94,0.14); border:1px solid rgba(244,63,94,0.45); color:#fda4af; font-size:0.84rem; text-align:center;"></div>
         <div class="coin-stage hidden" id="ynResultStage">
           <div style="font-size:0.82rem; color:var(--muted);" id="ynEchoQuestion"></div>
           <div class="coins-row" id="coinsRow">
@@ -1846,20 +1846,28 @@
 
       document.getElementById("btnDrawTrend").addEventListener("click", drawTrendSpread);
 
-      /* =====================================================================
+           /* =====================================================================
          8. FEATURE 3: YES / NO (3 BINARY COINS + 1 SUBCONSCIOUS TAROT CARD)
          ===================================================================== */
       function castYesNo() {
-        const qInput = document.getElementById("inYesNoQuestion").value.trim();
+        const qEl = document.getElementById("inYesNoQuestion");
+        const warnEl = document.getElementById("ynInlineWarning");
+        const qInput = qEl ? qEl.value.trim() : "";
+
         if (!qInput) {
-          alert(CUR_LANG === "en"
-            ? "Please enter an objective (Pure) question about your own action or choice first."
-            : "Vui lòng nhập câu hỏi khách quan (tính Thanh) hướng về chính hành động/sự việc của bạn trước khi gieo.");
-          document.getElementById("inYesNoQuestion").focus();
+          if (warnEl) {
+            warnEl.textContent = CUR_LANG === "en"
+              ? "⚠️ Please type an objective (Pure) question about your own action or choice first."
+              : "⚠️ Vui lòng nhập câu hỏi khách quan (tính Thanh) hướng về chính hành động/sự việc của bạn vào ô phía trên trước khi gieo.";
+            warnEl.classList.remove("hidden");
+          }
+          if (qEl) qEl.focus();
           return;
         }
 
+        if (warnEl) warnEl.classList.add("hidden");
         playChime(720, 0.5);
+
         const stage = document.getElementById("ynResultStage");
         stage.classList.remove("hidden");
 
@@ -1867,8 +1875,9 @@
         const bits = [0, 1, 2].map(() => (Math.random() < 0.5 ? 1 : 0));
         bits.forEach((b, i) => {
           const el = document.getElementById(`coin${i + 1}`);
+          if (!el) return;
           el.classList.remove("spinning", "yin");
-          void el.offsetWidth; // trigger reflow
+          void el.offsetWidth; // trigger reflow để chạy lại hiệu ứng xoay
           el.classList.add("spinning");
           if (b === 0) el.classList.add("yin");
           el.innerHTML = b === 1
@@ -1882,7 +1891,7 @@
         const yangSum = bits.reduce((a, b) => a + b, 0);
 
         // Kết hợp 3 hào nhị phân + chiều xuôi/ngược của lá bài
-        let score = yangSum + (cardInfo.isReversed ? 0 : 1); // 0..4
+        const score = yangSum + (cardInfo.isReversed ? 0 : 1); // 0..4
         let verdictHtml = "";
         if (score >= 3) {
           verdictHtml = `<span style="color:var(--ok);">${CUR_LANG === "en" ? "YES — Supportive Momentum" : "YES — Thuận Xu Thế Năng Lượng"}</span>`;
@@ -1892,7 +1901,7 @@
           verdictHtml = `<span style="color:var(--gold);">${CUR_LANG === "en" ? "CONDITIONAL — Refine Inner Readiness First" : "CÂN NHẮC THÊM — Cần Kiện Toàn Điều Kiện Trước"}</span>`;
         }
 
-        document.getElementById("ynEchoQuestion").innerHTML = `<strong>${CUR_LANG === "en" ? "Question:" : "Câu hỏi:"}</strong> "${qInput}"`;
+        document.getElementById("ynEchoQuestion").innerHTML = `<strong>${CUR_LANG === "en" ? "Question:" : "Câu hỏi:"}</strong> "${qInput.replace(/</g, "&lt;")}"`;
         document.getElementById("ynBinaryCode").textContent = CUR_LANG === "en"
           ? `Binary Resonance: [${bits.join(" - ")}] (${yangSum} Yang / ${3 - yangSum} Yin)`
           : `Mã nhị phân 3 hào: [${bits.join(" - ")}] (${yangSum} Dương / ${3 - yangSum} Âm)`;
@@ -1915,10 +1924,19 @@
       /* =====================================================================
          9. TAB SWITCHING, SNAPSHOT, HISTORY & NEW SPREAD BUTTON
          ===================================================================== */
+      const TAB_MAP = {
+        daily:  { btn: "tabDaily",  view: "viewDaily" },
+        trend:  { btn: "tabTrend",  view: "viewTrend" },
+        yesno:  { btn: "tabYesNo",  view: "viewYesNo" }
+      };
+
       function switchTab(tabName) {
-        ["daily", "trend", "yesno"].forEach(t => {
-          document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle("active", t === tabName);
-          document.getElementById(`view${t.charAt(0).toUpperCase() + t.slice(1)}`).classList.toggle("hidden", t !== tabName);
+        Object.keys(TAB_MAP).forEach(key => {
+          const item = TAB_MAP[key];
+          const btnEl = document.getElementById(item.btn);
+          const viewEl = document.getElementById(item.view);
+          if (btnEl) btnEl.classList.toggle("active", key === tabName);
+          if (viewEl) viewEl.classList.toggle("hidden", key !== tabName);
         });
       }
 
