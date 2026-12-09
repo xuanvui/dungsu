@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1120" />
+  <title>Giới Thiệu &amp; Triết Lý Chiêm Nghiệm — Chân Linh Nhân Độn &amp; Tarot Every Day</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(245, 158, 11, 0.09) 0%, transparent 45%),
+                 radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.08) 0%, transparent 45%);
+      --card: #131c31;
+      --card-2: #080d1a;
+      --border: #26334d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --cat: #10b981;
+      --hung: #f43f5e;
+      --accent: #38bdf8;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.68;
+      font-size: 15.5px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+
+    /* ===== TOP NAVIGATION BAR ===== */
+    .top-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(19, 28, 49, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: max(8px, env(safe-area-inset-top));
+      z-index: 50;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-item {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-item:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .nav-item.back-home {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b1120;
+      font-weight: 800;
+      box-shadow: 0 3px 12px rgba(245, 158, 11, 0.28);
+    }
+    .nav-item.back-home:hover { filter: brightness(1.06); color: #0b1120; }
+    .nav-item.active {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: rgba(245, 158, 11, 0.4);
+      font-weight: 700;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--card-2);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: #0b1120;
+    }
+
+    /* ===== HERO BANNER ===== */
+    .hero {
+      background: linear-gradient(135deg, #131c31 0%, #1d2b4d 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    .hero::after {
+      content: "☯";
+      position: absolute;
+      right: 12px;
+      bottom: -24px;
+      font-size: 7.5rem;
+      color: var(--gold);
+      opacity: 0.06;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: clamp(1.3rem, 4.4vw, 1.78rem);
+      color: #fff;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+    .hero-lead {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      max-width: 820px;
+    }
+
+    /* ===== MANIFESTO CALLOUT ===== */
+    .manifesto-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(16, 185, 129, 0.08) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .manifesto-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .manifesto-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    /* ===== TOC PILLS ===== */
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+    .toc-pill {
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 0.79rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.15s;
+    }
+    .toc-pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ===== SECTION CARDS ===== */
+    .sec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--gold);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    p { margin: 0 0 11px 0; color: #e2e8f0; }
+    p:last-child { margin-bottom: 0; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0;
+    }
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .sub-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .sub-box.good-border { border-left: 4px solid var(--cat); }
+    .sub-box.warn-border { border-left: 4px solid var(--hung); }
+    .sub-box.info-border { border-left: 4px solid var(--accent); }
+    .sub-box.gold-border { border-left: 4px solid var(--gold); }
+    .sub-box h3 {
+      margin: 0 0 6px 0;
+      font-size: 0.94rem;
+      color: #fff;
+      font-weight: 700;
+    }
+    .sub-box p, .sub-box ul {
+      font-size: 0.87rem;
+      color: #cbd5e1;
+      margin: 0;
+    }
+    ul.styled-list {
+      padding-left: 18px;
+      margin: 8px 0;
+    }
+    ul.styled-list li {
+      margin-bottom: 7px;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .quote-note {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #e0f2fe;
+      margin-top: 12px;
+    }
+    .quote-note.amber {
+      background: rgba(245, 158, 11, 0.09);
+      border-left-color: var(--gold);
+      color: #fef3c7;
+    }
+
+    /* ===== BOTTOM CTA ===== */
+    .footer-cta {
+      background: linear-gradient(135deg, #131c31 0%, #1e2d4f 100%);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      margin-top: 18px;
+    }
+    .footer-cta h3 {
+      margin: 0 0 6px 0;
+      color: var(--gold);
+      font-size: 1.12rem;
+    }
+    .footer-cta p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn-cta-primary {
+      text-decoration: none;
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0b1120;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+    .btn-cta-secondary {
+      text-decoration: none;
+      background: var(--card-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 12px 18px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- TOP NAVIGATION -->
+  <nav class="top-nav" aria-label="Navigation">
+    <div class="nav-links">
+      <a href="chan_linh_nhan_don.html" class="nav-item back-home" data-i18n="navBack">← Quay lại Chân Linh Nhân Độn</a>
+      <a href="gioithieu.html" class="nav-item active" data-i18n="navGuide">📖 Giới Thiệu</a>
+      <a href="tarot_every_day.html" class="nav-item" data-i18n="navTarot">🃏 Tarot Every Day</a>
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="lang-btn active" id="btnLangVi" onclick="setLang('vi')">VI</button>
+      <button type="button" class="lang-btn" id="btnLangEn" onclick="setLang('en')">EN</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="hero-badge" data-i18n="badge">☯ Mindful Metaphysics · Philosophy &amp; Scope</span>
+    <h1 data-i18n="heroTitle">Tinh Thần Dịch Học Dụng Sự &amp; Chiêm Nghiệm Tỉnh Thức</h1>
+    <p class="hero-lead" data-i18n="heroLead">
+      Trang giới thiệu nguyên lý vận hành của <strong>Chân Linh Nhân Độn</strong>, <strong>Tarot Every Day</strong> cùng góc nhìn chuẩn mực về Cổ Pháp, Chiêm Tinh và Khoa Tâm Linh Huyền Học dành cho cộng đồng Pioneer.
+    </p>
+  </div>
+
+  <!-- CORE MANIFESTO -->
+  <div class="manifesto-box">
+    <div class="manifesto-title" data-i18n="manTitle">⚖️ Tuyên Ngôn Cốt Lõi Của Ứng Dụng (Phi Mê Tín · Phi Thương Mại)</div>
+    <p data-i18n="manText">
+      Các công cụ trên DApp này được xây dựng thuần túy như một <strong>chiếc la bàn phản chiếu và quản trị rủi ro (Risk Awareness)</strong>. Chúng tôi tuyệt đối <strong>không</strong> cổ xúy bói toán định mệnh, không gieo rắc nỗi sợ hãi để dẫn dắt cúng lễ, dâng sao giải hạn, "di cung hoán số" hay bán vật phẩm trấn yểm. Mọi chuyển hóa bền vững đều bắt đầu từ sự tỉnh táo và tự điều chỉnh hành vi của chính người xem.
+    </p>
+  </div>
+
+  <!-- QUICK TOC -->
+  <div class="toc-bar">
+    <a href="#sec1" class="toc-pill" data-i18n="toc1">1. Dịch Học Dụng Sự</a>
+    <a href="#sec2" class="toc-pill" data-i18n="toc2">2. Chân Linh Nhân Độn</a>
+    <a href="#sec3" class="toc-pill" data-i18n="toc3">3. Tarot Chiêm Nghiệm</a>
+    <a href="#sec4" class="toc-pill" data-i18n="toc4">4. Cổ Pháp &amp; Huyền Học</a>
+  </div>
+
+  <!-- SECTION 1: DỊCH HỌC DỤNG SỰ -->
+  <section class="sec-card" id="sec1">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 data-i18n="s1Title">Tinh Thần Dịch Học Dụng Sự: Hỏi "Rủi Ro Ở Đâu" Thay Vì Cầu "Đại Lợi"</h2>
+    </div>
+    <p data-i18n="s1_p1">
+      Trong đời sống thường nhật, phần lớn người tìm đến Dịch lý hay huyền học thường mang tâm thế cầu may: <em>"Tôi sắp giàu chưa? Việc này có thành công mỹ mãn không?"</em>. Chính lòng mong cầu "đại lợi" mà ngại tự sửa mình dễ khiến con người rơi vào hoang mang khi gặp quẻ xấu, từ đó tìm kiếm các đường tắt mê tín để "mua sự bình an".
+    </p>
+    <p data-i18n="s1_p2">
+      <strong>Dịch Học Dụng Sự</strong> chân chính vận hành theo chiều ngược lại: lấy sự biến dịch của Âm – Dương và Ngũ Hành làm tấm gương soi chiếu thời thế, giúp người hành sự trả lời câu hỏi quan trọng nhất: <strong>"Tôi đang đối mặt với rủi ro (Risk) nào để chủ động kiện toàn bản thân và giảm thiểu tổn thất?"</strong>
+    </p>
+    <div class="grid-2">
+      <div class="sub-box warn-border">
+        <h3 data-i18n="s1_b1Title">❌ Tâm Thế Bói Toán Thụ Động</h3>
+        <p data-i18n="s1_b1Desc">Phó mặc kết quả cho quẻ số; mừng rỡ chủ quan khi thấy chữ "Cát" và hoảng loạn, tìm cách "hóa giải" bên ngoài khi gặp chữ "Hung" mà không hề thay đổi kế hoạch hay thái độ làm việc.</p>
+      </div>
+      <div class="sub-box good-border">
+        <h3 data-i18n="s1_b2Title">✅ Tâm Thế Dụng Sự Chủ Động</h3>
+        <p data-i18n="s1_b2Desc">Dùng tín hiệu quẻ để nhận diện <strong>điểm mù</strong> (nội bộ chưa đồng lòng, thời cơ chưa chín muồi, hành động nóng vội). Biết lúc nào nên <em>tiến</em>, lúc nào nên <em>thu liễm tự dưỡng</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: CHÂN LINH NHÂN ĐỘN -->
+  <section class="sec-card" id="sec2">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 data-i18n="s2Title">Chân Linh Nhân Độn: Ứng Dụng &amp; Cách Tiếp Cận Chuẩn Mực</h2>
+    </div>
+    <p data-i18n="s2_p1">
+      <strong>Chân Linh Nhân Độn</strong> là một nhánh thuật toán cổ pháp tinh gọn thuộc hệ thống Độn Giáp – Dịch Lý, khảo sát sự giao điểm giữa <strong>Bối cảnh khách quan (Thiên – Địa)</strong> và <strong>Chủ thể hành động (Nhân)</strong> ngay tại thời điểm khởi niệm hoặc tiến hành công việc.
+    </p>
+    <ul class="styled-list">
+      <li data-i18n="s2_li1"><strong>Tầng Thời Gian Chung (Tháng – Ngày – Giờ):</strong> Hệ thống tính bước nhảy cộng cung trên Địa bàn Cửu Cung để xác định trường khí chung của trời đất tại thời điểm xem (Thượng Quái — đại diện cho môi trường, khách thể, thời cơ bên ngoài).</li>
+      <li data-i18n="s2_li2"><strong>Tầng Bản Mệnh Riêng (Giới tính &amp; Can năm sinh):</strong> Khởi từ cung Giờ xem, Nam chạy thuận và Nữ chạy nghịch theo quy tắc ghép Can chuẩn xác để định vị cung của Mệnh chủ (Hạ Quái — đại diện cho nội lực, tâm thế và sự ứng biến của chính bạn).</li>
+      <li data-i18n="s2_li3"><strong>Phối Hợp Trùng Quái (64 Quẻ Kép):</strong> Ghép <em>Khí Giờ (Thượng)</em> với <em>Cung Mệnh (Hạ)</em> thành một quẻ Dịch hoàn chỉnh, giúp bạn thấy rõ mối tương quan giữa "Thời thế bên ngoài" và "Nội lực bên trong" (ví dụ: thời thế thuận nhưng nội lực yếu, hoặc nội lực vững nhưng thời cơ chưa tới).</li>
+    </ul>
+    <div class="quote-note amber" data-i18n="s2_note">
+      <strong>💡 Cách tiếp cận đúng trên DApp:</strong> Đừng dùng Chân Linh Nhân Độn để "bấm giờ cầu may" cho những việc thiếu chuẩn bị. Hãy dùng bảng 12 giờ và quẻ kép để chọn thời điểm tâm trí sáng suốt nhất, đồng thời đọc kỹ ý nghĩa của các cung Hung (<em>Phá Bại, Cô Thương, Thụ Ám, Không Vong</em>) như những lời nhắc nhở về <strong>những sai sót dễ mắc phải</strong> trong giao tiếp, tài chính hay xuất hành.
+    </div>
+  </section>
+
+  <!-- SECTION 3: TAROT CHIÊM NGHIỆM -->
+  <section class="sec-card" id="sec3">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 data-i18n="s3Title">Tarot Every Day: Tấm Gương Phản Chiếu Tâm Hồn &amp; Tiềm Thức</h2>
+    </div>
+    <p data-i18n="s3_p1">
+      Trong module <strong>Tarot Every Day</strong> tích hợp cùng hệ thống này, chúng tôi xác lập một quan điểm minh bạch và nhất quán:
+    </p>
+    <div class="sub-box gold-border" style="margin: 12px 0;">
+      <h3 data-i18n="s3_coreTitle">🃏 Nguyên Lý Cốt Lõi Của Trải Bài</h3>
+      <p data-i18n="s3_coreDesc">
+        <strong>Trải bài không phải là bói toán định mệnh.</strong> Những lá bài bạn rút ra chính là sự phản chiếu của <strong>năng lượng tâm hồn hiện tại</strong>, những tín hiệu ẩn sâu trong <strong>tiềm thức</strong> và <strong>xu thế vận động có sẵn bên trong bạn</strong>.<br><br>
+        <strong>Kết quả tương lai không phải do Tarot quyết định</strong> — mà nó là hệ quả tự nhiên của <em>(Năng lượng tâm hồn + Tiềm thức + Quán tính hành động hiện tại)</em> nếu bạn không có sự điều chỉnh.
+      </p>
+    </div>
+    <ul class="styled-list">
+      <li data-i18n="s3_li1"><strong>Cơ chế lọc tần số đầu ngày:</strong> Khi tâm trí đang nhiễu loạn hoặc quá nóng vội, mức độ đồng bộ năng lượng thấp — ứng dụng khuyên bạn nên dừng lại nghỉ ngơi thay vì cố rút bài trong sự bất an.</li>
+      <li data-i18n="s3_li2"><strong>Nhìn thấy "quán tính" để làm chủ hướng đi:</strong> Khi trải bài chỉ ra một xu hướng trắc trở, đó không phải là "án định", mà là lời cảnh báo rằng <em>quán tính suy nghĩ và thói quen hiện tại</em> của bạn đang dẫn về hướng đó. Chỉ cần bạn nhận diện được nguyên nhân từ tiềm thức và thay đổi hành vi ngay hôm nay, tương lai lập tức đổi hướng.</li>
+    </ul>
+  </section>
+
+  <!-- SECTION 4: KHOA TÂM LINH, CỔ PHÁP & CHIÊM TINH -->
+  <section class="sec-card" id="sec4">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 data-i18n="s4Title">Góc Nhìn Chung Về Cổ Pháp, Chiêm Tinh &amp; Khoa Tâm Linh Huyền Học</h2>
+    </div>
+    <p data-i18n="s4_p1">
+      Từ <strong>Dịch Lý, Độn Giáp, Phong Thủy Trạch Cát</strong> của phương Đông cho đến <strong>Chiêm Tinh Học (Astrology)</strong> hay <strong>Tarot</strong> của phương Tây — tất cả các bộ môn cổ truyền chân chính đều là những hệ thống ngôn ngữ biểu tượng nhằm mô tả <strong>nhịp điệu vận động của tự nhiên và tâm thức con người</strong>.
+    </p>
+    <div class="grid-2">
+      <div class="sub-box info-border">
+        <h3 data-i18n="s4_b1Title">🧭 Giá Trị Đích Thực Của Cổ Pháp</h3>
+        <p data-i18n="s4_b1Desc">Giúp con người hiểu rằng vạn vật đều có chu kỳ (sinh – trưởng – thu – tàng). Biết nhịp điệu của tự nhiên giúp ta sống thuận thời, khiêm nhường trước cái chưa biết và thận trọng hơn trong từng quyết định.</p>
+      </div>
+      <div class="sub-box warn-border">
+        <h3 data-i18n="s4_b2Title">🛡️ Ranh Giới Với Mê Tín Dị Đoan</h3>
+        <p data-i18n="s4_b2Desc">Bất kỳ hệ thống nào biến tri thức cổ thành công cụ hù dọa, tước đoạt quyền tự chủ của con người hoặc trục lợi qua việc "bán phép màu sửa sai" đều đã đi ngược lại tinh thần khai phóng của trí tuệ cổ nhân.</p>
+      </div>
+    </div>
+    <div class="quote-note" data-i18n="s4_end">
+      <strong>🌿 Lời nhắn gửi Pioneer:</strong> Công cụ chỉ là ngón tay chỉ trăng. Dù bạn tra cứu <em>Chân Linh Nhân Độn</em> hay chiêm nghiệm cùng <em>Tarot Every Day</em>, hãy luôn giữ một cái đầu lạnh, một trái tim tỉnh thức và tự chịu trách nhiệm trọn vẹn cho từng lựa chọn của chính mình.
+    </div>
+  </section>
+
+  <!-- BOTTOM CTA -->
+  <div class="footer-cta">
+    <h3 data-i18n="ctaTitle">Bắt Đầu Trải Nghiệm Chiêm Nghiệm Tỉnh Thức</h3>
+    <p data-i18n="ctaDesc">Quay lại hệ thống tính tự động Chân Linh Nhân Độn hoặc khám phá năng lượng trong ngày qua Tarot Every Day.</p>
+    <div class="cta-group">
+      <a href="chan_linh_nhan_don.html" class="btn-cta-primary" data-i18n="ctaHome">☯ Quay lại Chân Linh Nhân Độn</a>
+      <a href="tarot_every_day.html" class="btn-cta-secondary" data-i18n="ctaTarot">🃏 Mở Tarot Every Day</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CUR_LANG = "vi";
+  try {
+    var saved = localStorage.getItem("cl_lang");
+    if (saved === "en" || saved === "vi") CUR_LANG = saved;
+  } catch (e) {}
+
+  const GUIDE_I18N = {
+    vi: {
+      navBack: "← Quay lại Chân Linh Nhân Độn",
+      navGuide: "📖 Giới Thiệu",
+      navTarot: "🃏 Tarot Every Day",
+      badge: "☯ Mindful Metaphysics · Philosophy & Scope",
+      heroTitle: "Tinh Thần Dịch Học Dụng Sự & Chiêm Nghiệm Tỉnh Thức",
+      heroLead: "Trang giới thiệu nguyên lý vận hành của <strong>Chân Linh Nhân Độn</strong>, <strong>Tarot Every Day</strong> cùng góc nhìn chuẩn mực về Cổ Pháp, Chiêm Tinh và Khoa Tâm Linh Huyền Học dành cho cộng đồng Pioneer.",
+      manTitle: "⚖️ Tuyên Ngôn Cốt Lõi Của Ứng Dụng (Phi Mê Tín · Phi Thương Mại)",
+      manText: "Các công cụ trên DApp này được xây dựng thuần túy như một <strong>chiếc la bàn phản chiếu và quản trị rủi ro (Risk Awareness)</strong>. Chúng tôi tuyệt đối <strong>không</strong> cổ xúy bói toán định mệnh, không gieo rắc nỗi sợ hãi để dẫn dắt cúng lễ, dâng sao giải hạn, \"di cung hoán số\" hay bán vật phẩm trấn yểm. Mọi chuyển hóa bền vững đều bắt đầu từ sự tỉnh táo và tự điều chỉnh hành vi của chính người xem.",
+      toc1: "1. Dịch Học Dụng Sự",
+      toc2: "2. Chân Linh Nhân Độn",
+      toc3: "3. Tarot Chiêm Nghiệm",
+      toc4: "4. Cổ Pháp & Huyền Học",
+
+      s1Title: "Tinh Thần Dịch Học Dụng Sự: Hỏi \"Rủi Ro Ở Đâu\" Thay Vì Cầu \"Đại Lợi\"",
+      s1_p1: "Trong đời sống thường nhật, phần lớn người tìm đến Dịch lý hay huyền học thường mang tâm thế cầu may: <em>\"Tôi sắp giàu chưa? Việc này có thành công mỹ mãn không?\"</em>. Chính lòng mong cầu \"đại lợi\" mà ngại tự sửa mình dễ khiến con người rơi vào hoang mang khi gặp quẻ xấu, từ đó tìm kiếm các đường tắt mê tín để \"mua sự bình an\".",
+      s1_p2: "<strong>Dịch Học Dụng Sự</strong> chân chính vận hành theo chiều ngược lại: lấy sự biến dịch của Âm – Dương và Ngũ Hành làm tấm gương soi chiếu thời thế, giúp người hành sự trả lời câu hỏi quan trọng nhất: <strong>\"Tôi đang đối mặt với rủi ro (Risk) nào để chủ động kiện toàn bản thân và giảm thiểu tổn thất?\"</strong>",
+      s1_b1Title: "❌ Tâm Thế Bói Toán Thụ Động",
+      s1_b1Desc: "Phó mặc kết quả cho quẻ số; mừng rỡ chủ quan khi thấy chữ \"Cát\" và hoảng loạn, tìm cách \"hóa giải\" bên ngoài khi gặp chữ \"Hung\" mà không hề thay đổi kế hoạch hay thái độ làm việc.",
+      s1_b2Title: "✅ Tâm Thế Dụng Sự Chủ Động",
+      s1_b2Desc: "Dùng tín hiệu quẻ để nhận diện <strong>điểm mù</strong> (nội bộ chưa đồng lòng, thời cơ chưa chín muồi, hành động nóng vội). Biết lúc nào nên <em>tiến</em>, lúc nào nên <em>thu liễm tự dưỡng</em>.",
+
+      s2Title: "Chân Linh Nhân Độn: Ứng Dụng & Cách Tiếp Cận Chuẩn Mực",
+      s2_p1: "<strong>Chân Linh Nhân Độn</strong> là một nhánh thuật toán cổ pháp tinh gọn thuộc hệ thống Độn Giáp – Dịch Lý, khảo sát sự giao điểm giữa <strong>Bối cảnh khách quan (Thiên – Địa)</strong> và <strong>Chủ thể hành động (Nhân)</strong> ngay tại thời điểm khởi niệm hoặc tiến hành công việc.",
+      s2_li1: "<strong>Tầng Thời Gian Chung (Tháng – Ngày – Giờ):</strong> Hệ thống tính bước nhảy cộng cung trên Địa bàn Cửu Cung để xác định trường khí chung của trời đất tại thời điểm xem (Thượng Quái — đại diện cho môi trường, khách thể, thời cơ bên ngoài).",
+      s2_li2: "<strong>Tầng Bản Mệnh Riêng (Giới tính & Can năm sinh):</strong> Khởi từ cung Giờ xem, Nam chạy thuận và Nữ chạy nghịch theo quy tắc ghép Can chuẩn xác để định vị cung của Mệnh chủ (Hạ Quái — đại diện cho nội lực, tâm thế và sự ứng biến của chính bạn).",
+      s2_li3: "<strong>Phối Hợp Trùng Quái (64 Quẻ Kép):</strong> Ghép <em>Khí Giờ (Thượng)</em> với <em>Cung Mệnh (Hạ)</em> thành một quẻ Dịch hoàn chỉnh, giúp bạn thấy rõ mối tương quan giữa \"Thời thế bên ngoài\" và \"Nội lực bên trong\" (ví dụ: thời thế thuận nhưng nội lực yếu, hoặc nội lực vững nhưng thời cơ chưa tới).",
+      s2_note: "<strong>💡 Cách tiếp cận đúng trên DApp:</strong> Đừng dùng Chân Linh Nhân Độn để \"bấm giờ cầu may\" cho những việc thiếu chuẩn bị. Hãy dùng bảng 12 giờ và quẻ kép để chọn thời điểm tâm trí sáng suốt nhất, đồng thời đọc kỹ ý nghĩa của các cung Hung (<em>Phá Bại, Cô Thương, Thụ Ám, Không Vong</em>) như những lời nhắc nhở về <strong>những sai sót dễ mắc phải</strong> trong giao tiếp, tài chính hay xuất hành.",
+
+      s3Title: "Tarot Every Day: Tấm Gương Phản Chiếu Tâm Hồn & Tiềm Thức",
+      s3_p1: "Trong module <strong>Tarot Every Day</strong> tích hợp cùng hệ thống này, chúng tôi xác lập một quan điểm minh bạch và nhất quán:",
+      s3_coreTitle: "🃏 Nguyên Lý Cốt Lõi Của Trải Bài",
+      s3_coreDesc: "<strong>Trải bài không phải là bói toán định mệnh.</strong> Những lá bài bạn rút ra chính là sự phản chiếu của <strong>năng lượng tâm hồn hiện tại</strong>, những tín hiệu ẩn sâu trong <strong>tiềm thức</strong> và <strong>xu thế vận động có sẵn bên trong bạn</strong>.<br><br><strong>Kết quả tương lai không phải do Tarot quyết định</strong> — mà nó là hệ quả tự nhiên của <em>(Năng lượng tâm hồn + Tiềm thức + Quán tính hành động hiện tại)</em> nếu bạn không có sự điều chỉnh.",
+      s3_li1: "<strong>Cơ chế lọc tần số đầu ngày:</strong> Khi tâm trí đang nhiễu loạn hoặc quá nóng vội, mức độ đồng bộ năng lượng thấp — ứng dụng khuyên bạn nên dừng lại nghỉ ngơi thay vì cố rút bài trong sự bất an.",
+      s3_li2: "<strong>Nhìn thấy \"quán tính\" để làm chủ hướng đi:</strong> Khi trải bài chỉ ra một xu hướng trắc trở, đó không phải là \"án định\", mà là lời cảnh báo rằng <em>quán tính suy nghĩ và thói quen hiện tại</em> của bạn đang dẫn về hướng đó. Chỉ cần bạn nhận diện được nguyên nhân từ tiềm thức và thay đổi hành vi ngay hôm nay, tương lai lập tức đổi hướng.",
+
+      s4Title: "Góc Nhìn Chung Về Cổ Pháp, Chiêm Tinh & Khoa Tâm Linh Huyền Học",
+      s4_p1: "Từ <strong>Dịch Lý, Độn Giáp, Phong Thủy Trạch Cát</strong> của phương Đông cho đến <strong>Chiêm Tinh Học (Astrology)</strong> hay <strong>Tarot</strong> của phương Tây — tất cả các bộ môn cổ truyền chân chính đều là những hệ thống ngôn ngữ biểu tượng nhằm mô tả <strong>nhịp điệu vận động của tự nhiên và tâm thức con người</strong>.",
+      s4_b1Title: "🧭 Giá Trị Đích Thực Của Cổ Pháp",
+      s4_b1Desc: "Giúp con người hiểu rằng vạn vật đều có chu kỳ (sinh – trưởng – thu – tàng). Biết nhịp điệu của tự nhiên giúp ta sống thuận thời, khiêm nhường trước cái chưa biết và thận trọng hơn trong từng quyết định.",
+      s4_b2Title: "🛡️ Ranh Giới Với Mê Tín Dị Đoan",
+      s4_b2Desc: "Bất kỳ hệ thống nào biến tri thức cổ thành công cụ hù dọa, tước đoạt quyền tự chủ của con người hoặc trục lợi qua việc \"bán phép màu sửa sai\" đều đã đi ngược lại tinh thần khai phóng của trí tuệ cổ nhân.",
+      s4_end: "<strong>🌿 Lời nhắn gửi Pioneer:</strong> Công cụ chỉ là ngón tay chỉ trăng. Dù bạn tra cứu <em>Chân Linh Nhân Độn</em> hay chiêm nghiệm cùng <em>Tarot Every Day</em>, hãy luôn giữ một cái đầu lạnh, một trái tim tỉnh thức và tự chịu trách nhiệm trọn vẹn cho từng lựa chọn của chính mình.",
+
+      ctaTitle: "Bắt Đầu Trải Nghiệm Chiêm Nghiệm Tỉnh Thức",
+      ctaDesc: "Quay lại hệ thống tính tự động Chân Linh Nhân Độn hoặc khám phá năng lượng trong ngày qua Tarot Every Day.",
+      ctaHome: "☯ Quay lại Chân Linh Nhân Độn",
+      ctaTarot: "🃏 Mở Tarot Every Day"
+    },
+
+    en: {
+      navBack: "← Back to Zhen Ling Ren Dun",
+      navGuide: "📖 Introduction",
+      navTarot: "🃏 Tarot Every Day",
+      badge: "☯ Mindful Metaphysics · Philosophy & Scope",
+      heroTitle: "The Spirit of Pragmatic I-Ching & Mindful Reflection",
+      heroLead: "An overview of the principles behind <strong>Zhen Ling Ren Dun</strong>, <strong>Tarot Every Day</strong>, and an orthodox, grounded perspective on Classical Methods, Astrology, and Metaphysics for the Pioneer community.",
+      manTitle: "⚖️ Core Manifesto (Non-Superstitious · Non-Commercial)",
+      manText: "All tools in this DApp are designed purely as a <strong>reflective compass and risk-awareness framework</strong>. We strictly <strong>do not</strong> promote fatalistic fortune-telling, fear-mongering, paid rituals, \"destiny-altering\" ceremonies, or talisman sales. Meaningful transformation always begins with clarity and self-regulated action.",
+      toc1: "1. Pragmatic I-Ching",
+      toc2: "2. Zhen Ling Ren Dun",
+      toc3: "3. Reflective Tarot",
+      toc4: "4. Classical Metaphysics",
+
+      s1Title: "Pragmatic I-Ching: Asking \"Where Is the Risk?\" Instead of \"How Much Profit?\"",
+      s1_p1: "In everyday life, most people approach divination seeking guaranteed windfalls: <em>\"Will I get rich? Will this succeed effortlessly?\"</em> This desire for \"great gain\" without self-correction makes people anxious when facing unfavorable signs, pushing them toward superstitious shortcuts to \"buy peace of mind.\"",
+      s1_p2: "Authentic <strong>Pragmatic I-Ching (Dịch Học Dụng Sự)</strong> works in reverse: it uses Yin-Yang and Five-Element dynamics as a mirror of timing and context to answer the most crucial question: <strong>\"What risks am I facing so I can strengthen my preparation and minimize setbacks?\"</strong>",
+      s1_b1Title: "❌ Passive Fortune-Telling Mindset",
+      s1_b1Desc: "Surrendering agency to numbers; becoming overconfident at \"Auspicious\" signs and panicking for external \"cures\" at \"Inauspicious\" signs without improving plans or habits.",
+      s1_b2Title: "✅ Active Risk-Management Mindset",
+      s1_b2Desc: "Using hexagram signals to spot <strong>blind spots</strong> (internal misalignment, premature timing, impulsiveness). Knowing when to <em>advance</em> and when to <em>pause and cultivate inner strength</em>.",
+
+      s2Title: "Zhen Ling Ren Dun: Practical Application & Proper Approach",
+      s2_p1: "<strong>Zhen Ling Ren Dun</strong> is a streamlined classical divination algorithm rooted in Dun Jia and I-Ching principles. It examines the intersection between <strong>Objective Context (Heaven &amp; Earth)</strong> and the <strong>Acting Subject (Human)</strong> at the exact moment an intention or action arises.",
+      s2_li1: "<strong>General Temporal Layer (Month – Day – Hour):</strong> Computes palace jumps across the Nine-Palace Luo Shu grid to determine ambient celestial-terrestrial Qi at the query time (Upper Trigram — representing external environment, counterparts, and timing).",
+      s2_li2: "<strong>Personal Subject Layer (Gender &amp; Birth Year Stem):</strong> Starting from the Query Hour palace, Male steps forward (clockwise) and Female steps backward (counter-clockwise) using strict Stem-pairing rules to locate the Querent Palace (Lower Trigram — representing inner readiness and response).",
+      s2_li3: "<strong>Double Hexagram Synthesis (64 Hexagrams):</strong> Combines <em>Hour Qi (Upper)</em> with <em>Querent Palace (Lower)</em> into a complete I-Ching hexagram, revealing the relationship between \"external timing\" and \"internal readiness.\"",
+      s2_note: "<strong>💡 How to use this DApp properly:</strong> Do not use Zhen Ling Ren Dun to \"cherry-pick lucky hours\" for unprepared ventures. Use the 12-hour table and double hexagram to choose moments of peak mental clarity, and read inauspicious palaces (<em>Destruction, Solitary Injury, Obscurity, Void</em>) as reminders of <strong>common pitfalls to guard against</strong> in communication, finance, or travel.",
+
+      s3Title: "Tarot Every Day: A Mirror of Soul Energy & The Subconscious",
+      s3_p1: "In the <strong>Tarot Every Day</strong> module integrated within this ecosystem, we establish a transparent and consistent philosophy:",
+      s3_coreTitle: "🃏 Core Principle of a Card Spread",
+      s3_coreDesc: "<strong>A Tarot spread is not fatalistic fortune-telling.</strong> The cards drawn reflect your <strong>current soul energy</strong>, signals residing within your <strong>subconscious</strong>, and the <strong>existing momentum moving inside you</strong>.<br><br><strong>Future outcomes are not decided by Tarot</strong> — they are the natural result of <em>(Soul Energy + Subconscious Patterns + Current Behavioral Momentum)</em> if left unadjusted.",
+      s3_li1: "<strong>Daily Resonance Filter:</strong> When the mind is agitated or restless, energetic alignment drops — the app advises pausing and resting rather than repeatedly drawing cards out of anxiety.",
+      s3_li2: "<strong>Seeing Momentum to Reclaim Direction:</strong> When a spread points toward friction, it is not a fixed verdict; it warns that your <em>current habits and subconscious inertia</em> are heading that way. By recognizing the root pattern and adjusting your actions today, the future shifts immediately.",
+
+      s4Title: "A Unified Perspective on Classical Methods, Astrology & Metaphysics",
+      s4_p1: "From Eastern <strong>I-Ching, Dun Jia, and Classical Feng Shui</strong> to Western <strong>Astrology</strong> and <strong>Tarot</strong> — all authentic traditional disciplines are symbolic languages designed to map <strong>the natural rhythms of the cosmos and human consciousness</strong>.",
+      s4_b1Title: "🧭 True Value of Classical Wisdom",
+      s4_b1Desc: "Reminds us that all things move in cycles (birth, growth, harvest, storage). Understanding natural rhythms helps us act in harmony with timing, stay humble before the unknown, and make measured decisions.",
+      s4_b2Title: "🛡️ Boundary Against Superstition",
+      s4_b2Desc: "Any system that turns ancient wisdom into a tool of intimidation, strips away human agency, or profits from selling \"miracle fixes\" betrays the liberating spirit of classical philosophy.",
+      s4_end: "<strong>🌿 A Note to Pioneers:</strong> A tool is only a finger pointing at the moon. Whether consulting <em>Zhen Ling Ren Dun</em> or reflecting with <em>Tarot Every Day</em>, keep a cool head, an awake heart, and full ownership over every choice you make.",
+
+      ctaTitle: "Begin Your Mindful Reflection",
+      ctaDesc: "Return to the Zhen Ling Ren Dun calculation engine or explore your daily energy through Tarot Every Day.",
+      ctaHome: "☯ Back to Zhen Ling Ren Dun",
+      ctaTarot: "🃏 Open Tarot Every Day"
+    }
+  };
+
+  window.setLang = function (lang) {
+    if (lang !== "vi" && lang !== "en") return;
+    CUR_LANG = lang;
+    try { localStorage.setItem("cl_lang", lang); } catch (e) {}
+    document.documentElement.lang = lang;
+
+    document.getElementById("btnLangVi").classList.toggle("active", lang === "vi");
+    document.getElementById("btnLangEn").classList.toggle("active", lang === "en");
+
+    const dict = GUIDE_I18N[lang];
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k]) el.innerHTML = dict[k];
+    });
+  };
+
+  setLang(CUR_LANG);
+})();
+</script>
+</body>
+</html>
